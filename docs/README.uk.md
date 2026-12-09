@@ -2,25 +2,116 @@
 
 [![Release](https://img.shields.io/github/v/release/retvil/find-github-oss?sort=date)](https://github.com/retvil/find-github-oss/releases) [![License MIT](https://img.shields.io/badge/license-MIT-green)](../LICENSE) [![Skill](https://img.shields.io/badge/skill-find--github--oss-blue)](../skills/find-github-oss/SKILL.md) [![Clients](https://img.shields.io/badge/clients-Claude%20Code%20%7C%20OpenCode%20%7C%20Cline-purple)](../README.md)
 
-**Скіл для ШІ-агента: пошук, перевірка за кодом і порівняння open-source рішень на GitHub без сліпої довіри до зірок.**
+**Скіл для ШІ-агента: пошук, перевірка за кодом та порівняння open-source репозиторіїв GitHub (бібліотек, CLI-інструментів, MCP-серверів і архітектурних референсів) без сліпої довіри до зірок.**
 
 [🇬🇧 English](../README.md) | [🇷🇺 Русский](README.ru.md) | **[🇺🇦 Українська](README.uk.md)** | [🇰🇿 Қазақша](README.kk.md) | [🇩🇪 Deutsch](README.de.md) | [🇫🇷 Français](README.fr.md) | [🇪🇸 Español](README.es.md) | [🇯🇵 日本語](README.ja.md) | [🇵🇱 Polski](README.pl.md) | [🇹🇷 Türkçe](README.tr.md) | [🇨🇳 中文](README.zh.md) | [🇹🇼 繁體中文](README.zh-TW.md)
 
 ## ✨ Що робить
 
-- ⚡ **TL;DR і Decision Framework:** швидкий 5-кроковий цикл і матриця вибору каналу пошуку.
-- 🎯 **Контекст і Edge Cases:** перевірка маніфестів, названий репозиторій (vetting-only), приватність, важкі залежності.
-- 🔍 **Awesome-списки:** 10 каталогів + `awesome-<domain>`.
-- 🧪 **Перевірка за кодом:** маніфести, тести/CI, bus factor, lock-in, `postinstall`.
-- 🛑 **Єдиний формат і HARD STOP:** таблиця (**MVP pick / Fallback / Defer**) та заборона команд без явного підтвердження.
+- ⚡ **TL;DR та Decision Framework:** швидкий 5-кроковий workflow і чітка матриця, що співвідносить завдання користувача з каналами пошуку та кваліфікаторами GitHub.
+- 🎯 **Контекст проєкту та Edge Cases:** спочатку перевіряє маніфести; обробляє іменні репозиторії (vetting-only), проєкти, чутливі до приватності, і важкі залежності.
+- 🔍 **Кураторські awesome-списки та динамічний пошук:** прямі посилання на 10 ключових каталогів + пошук `awesome-<domain>`.
+- 🧪 **Перевірка за кодом:** інспектує маніфести, тести/CI, bus factor, lock-in і приховані пастки (телеметрія, скрипти `postinstall`).
+- 🛑 **Стандартизований вивід та HARD STOP:** видає детерміновану таблицю порівняння (**MVP pick**, **Fallback**, **Defer**) і блокує встановлення, прогони перевірки та `--dry-run` зонди без явного затвердження.
+
+## 📖 Як користуватись
+
+Встановіть скіл, а потім попросіть агента знайти або порівняти open-source рішення:
+
+```
+"Знайди найкращий OSS для розподілених черг завдань на Python"
+"Чи безпечний цей GitHub-репозиторій для продакшену? <URL>"
+"Порівняй Celery vs RQ vs Dramatiq — MVP pick / Fallback / Defer"
+```
+
+Агент:
+1. Перевіряє маніфести вашого проєкту, щоб уникнути конфліктів.
+2. Шукає по кураторських awesome-списах + GitHub.
+3. Перевіряє: bus factor, CI, телеметрію, пастки `postinstall`.
+4. Виводить стандартизовану таблицю порівняння.
+5. **STOP** — без вашого явного затвердження встановлення не відбувається.
+
+## 🔍 Стратегія пошуку
+
+Скіл використовує двоспільний підхід:
+
+**Tier 1: Кураторські каталоги (10 awesome-списків)**
+- [Awesome meta-index](https://github.com/sindresorhus/awesome) — знаходьте списки по доменах
+- [MCP-сервери](https://github.com/punkpeye/awesome-mcp-servers)
+- [Публічні API](https://github.com/public-apis/public-apis)
+- [Build-your-own-x](https://github.com/codecrafters-io/build-your-own-x)
+- [Python](https://github.com/vinta/awesome-python)
+- [Node.js / TS](https://github.com/sindresorhus/awesome-nodejs)
+- [Go](https://github.com/avelino/awesome-go)
+- [CLI-інструменти](https://github.com/agarrharr/awesome-cli-apps)
+- [Self-hosted / Docker](https://github.com/awesome-selfhosted/awesome-selfhosted)
+- [Безпека](https://github.com/sbilly/awesome-security)
+
+**Tier 2: Цільовий пошук на GitHub**
+- Бібліотеки: `<task> language:<lang> stars:>100`
+- MCP-сервери: `<tool> topic:mcp-server`
+- Архітектурні референси: `<domain> stars:>200`
+- Нишеві домени: `awesome-<domain>` або `topic:awesome <domain>`
+
+## 🛡️ Критерії перевірки
+
+Агент **відхиляє** кандидатів:
+- ❌ Архівні / непідтримувані репозиторії
+- ❌ Без CI, без тестів або падаючий CI
+- ❌ Bus factor = 1 (один неактивний автор)
+- ❌ Обов'язкова хмарна телеметрія або авторизація
+- ❌ Підозрілі скрипти `postinstall` / збірки
+- ❌ Конфлікти ліцензій (наприклад, GPL в MIT-проєкті)
+- ❌ Важкі залежності, що не вміщуються у ваші апаратні можливості
+
+Агент **інспектує**:
+- ✅ `LICENSE`, `README.md`, `package.json` / `pyproject.toml` / `Cargo.toml`
+- ✅ `.github/workflows` (стан CI, покритість тестами)
+- ✅ `CODEOWNERS` (bus factor)
+- ✅ Коміти за останні 30 днів (активність)
+- ✅ Відкриті issues (критичні баги, запити на функції)
+
+## 📊 Формат виводу
+
+Агент видає стандартизовану таблицю порівняння:
+
+| # | Кандидат | Ліцензія | Стек | Активність / CI | Ризики / Приватність | Вердикт |
+|---|---|---|---|---|---|---|
+| 1 | [owner/repo](https://github.com/owner/repo) | MIT | Python 3.11+ | Останній коміт: 2 дн. тому, CI зелений | Локально, без телеметрії | **MVP pick** |
+| 2 | [owner/repo](https://github.com/owner/repo) | Apache-2.0 | Node 18+ | Останній коміт: 1 тиж. тому, 3 відкриті критичні issue | Хмарна телеметрія | Fallback |
+| 3 | [owner/repo](https://github.com/owner/repo) | GPL | Go 1.21 | Останній коміт: 6 міс. тому, неактивний | Конфлікт ліцензій | **Defer** |
+
+**Рекомендація:** «Встанови #1, якщо [умова], інакше #2, якщо [умова]»
+
+**HARD STOP:** без явного затвердження користувача не виконуються ні встановлення, ні прогон перевірки, ні `--dry-run` зонди.
+
+## ❓ FAQ
+
+**П: Що робити, якщо жоден OSS не відповідає вимогам?**
+В: Агент пояснить, чому кандидатів відхилено, і запропонує або мінімальну власну реалізацію, або перевірений non-OSS/API альтернативний варіант.
+
+**П: Чи можна пропустити порівняння і одразу встановити найкращого кандидата?**
+В: Ні. Агент дотримується HARD STOP — кожну команду потрібно явно затвердити до запуску.
+
+**П: Чи працює скіл офлайн?**
+В: Ні. Потрібен доступ у мережу до GitHub і кураторських каталогів.
+
+**П: Чи можна налаштувати каталог awesome-списків?**
+В: Так. Відредагуйте `skills/find-github-oss/SKILL.md`, щоб додати/видалити URL каталогів чи кваліфікатори пошуку.
 
 ## 🚀 Встановлення
 
-Локально в проєкт (рекомендовано):
+Локально у проєкт (рекомендовано):
 
 ```bash
 npx skills add retvil/find-github-oss --skill find-github-oss
 ```
+
+## 🤝 Внесок
+
+- Баги / фічі — через [GitHub Issues](https://github.com/retvil/find-github-oss/issues)
+- Переклади — у `docs/README.<lang>.md` і `docs/CHANGELOG.<lang>.md`
+- Пропозиції щодо нових каталогів awesome-списків та критеріїв перевірки
 
 ## 💖 Автор і підтримка
 
@@ -34,6 +125,6 @@ npx skills add retvil/find-github-oss --skill find-github-oss
 - 💵 USDT (ERC20): `0x25CAED3776Ef5b18E03392bC5b254Bbd78E8180C`
 - 💵 USDT (SOL): `3qgN5z291CEcj2FUi2Zza5DioxKgNw72kC7P52pCcTrG`
 
-## 📄 Ліцензия
+## 📄 Ліцензія
 
 MIT

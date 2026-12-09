@@ -2,17 +2,102 @@
 
 [![Release](https://img.shields.io/github/v/release/retvil/find-github-oss?sort=date)](https://github.com/retvil/find-github-oss/releases) [![License MIT](https://img.shields.io/badge/license-MIT-green)](../LICENSE) [![Skill](https://img.shields.io/badge/skill-find--github--oss-blue)](../skills/find-github-oss/SKILL.md) [![Clients](https://img.shields.io/badge/clients-Claude%20Code%20%7C%20OpenCode%20%7C%20Cline-purple)](../README.md)
 
-**Skill dla agenta AI: wyszukiwanie, weryfikacja w kodzie i porównywanie projektów open-source na GitHubie.**
+**Skill dla agenta AI: wyszukiwanie, weryfikacja w kodzie i porównywanie open-source repozytoriów GitHub (bibliotek, narzędzi CLI, serwerów MCP i referencji architektonicznych) bez ślepego ufania gwiazdkom.**
 
 [🇬🇧 English](../README.md) | [🇷🇺 Русский](README.ru.md) | [🇺🇦 Українська](README.uk.md) | [🇰🇿 Қазақша](README.kk.md) | [🇩🇪 Deutsch](README.de.md) | [🇫🇷 Français](README.fr.md) | [🇪🇸 Español](README.es.md) | [🇯🇵 日本語](README.ja.md) | **[🇵🇱 Polski](README.pl.md)** | [🇹🇷 Türkçe](README.tr.md) | [🇨🇳 中文](README.zh.md) | [🇹🇼 繁體中文](README.zh-TW.md)
 
 ## ✨ Co robi
 
-- ⚡ **TL;DR i Decision Framework:** szybki 5-etapowy proces + tabela kanałów wyszukiwania.
-- 🎯 **Kontekst i Edge Cases:** manifesty, wskazane repo (vetting-only), prywatność, ciężkie zależności.
-- 🔍 **Listy awesome:** 10 katalogów + `awesome-<domain>`.
-- 🧪 **Weryfikacja kodu:** manifesty, CI, bus factor, `postinstall`.
-- 🛑 **Standardowy format i HARD STOP:** tabela (**MVP pick / Fallback / Defer**) i blokada bez wyraźnej zgody.
+- ⚡ **TL;DR i Decision Framework:** szybki 5-etapowy workflow + jasna macierzysta mapowanie zadań użytkownika na kanały wyszukiwania i kwalifikatory GitHub.
+- 🎯 **Kontekst projektu i Edge Cases:** najpierw sprawdza manifesty; obsługuje nazwane repozytoria (tylko weryfikacja), projekty wrażliwe na prywatność i ciężkie zależności.
+- 🔍 **Kuratowane listy awesome i dynamiczne wyszukiwanie:** bezpośrednie linki do 10 kluczowych katalogów + wyszukiwanie `awesome-<domain>`.
+- 🧪 **Weryfikacja kodu:** bada manifesty, testy/CI, współczynnik busa, lock-in i ukryte pułapki (telemetria, skrypty `postinstall`).
+- 🛑 **Zestandaryzowany format wyjścia i HARD STOP:** wypiera deterministyczną tabelę porównania (**MVP pick**, **Fallback**, **Defer**) i blokuje instalacje, uruchomienia weryfikacyjne i sondy `--dry-run` bez wyraźnej zgody.
+
+## 📖 Jak używać
+
+Zainstaluj skill, a następnie poproś agenta o znalezienie lub porównanie rozwiązań open-source:
+
+```
+"Znajdź najlepszy OSS do rozproszonych kolejek zadań w Pythonie"
+"Czy ten repozytorium GitHub jest bezpieczny w produkcji? <URL>"
+"Porównaj Celery vs RQ vs Dramatiq — MVP pick / Fallback / Defer"
+```
+
+Agent:
+1. Sprawdza manifesty Twojego projektu, aby uniknąć konfliktów.
+2. Szuka w kuratowanych listach awesome + GitHub.
+3. Weryfikacja: współczynnik busa, CI, telemetria, pułapki `postinstall`.
+4. Wypiera zestandaryzowaną tabelę porównania.
+5. **STOP** — żadna instalacja bez Twojej wyraźnej zgody.
+
+## 🔍 Strategia wyszukiwania
+
+Skill wykorzystuje podejście dwupiętrowe:
+
+**Poziom 1: Katalogi kuratowane (10 list awesome)**
+- [Awesome meta-księga](https://github.com/sindresorhus/awesome) — odkrywaj listy domenowe
+- [Serwery MCP](https://github.com/punkpeye/awesome-mcp-servers)
+- [Publiczne API](https://github.com/public-apis/public-apis)
+- [Build-your-own-x](https://github.com/codecrafters-io/build-your-own-x)
+- [Python](https://github.com/vinta/awesome-python)
+- [Node.js / TS](https://github.com/sindresorhus/awesome-nodejs)
+- [Go](https://github.com/avelino/awesome-go)
+- [Narzędzia CLI](https://github.com/agarrharr/awesome-cli-apps)
+- [Self-hosted / Docker](https://github.com/awesome-selfhosted/awesome-selfhosted)
+- [Bezpieczeństwo](https://github.com/sbilly/awesome-security)
+
+**Poziom 2: Celowe wyszukiwanie GitHub**
+- Biblioteki: `<task> language:<lang> stars:>100`
+- Serwery MCP: `<tool> topic:mcp-server`
+- Referencje architektoniczne: `<domain> stars:>200`
+- Nisze domenowe: `awesome-<domain>` lub `topic:awesome <domain>`
+
+## 🛡️ Kryteria weryfikacji
+
+Agent **odrzuca** kandydatów z:
+- ❌ Zarchiwizowane / nieutrzymywane repozytoria
+- ❌ Brak CI, brak testów lub nieudane CI
+- ❌ Współczynnik busa = 1 (jedyny nieaktywny autor)
+- ❌ Obowiązkowa telemetria chmurowa lub autoryzacja
+- ❌ Podejrzane skrypty `postinstall` / build
+- ❌ Konflikt licencji (np. GPL w projekcie MIT)
+- ❌ Ciężkie zależności niezgodne z Twoim sprzętem
+
+Agent **bada**:
+- ✅ `LICENSE`, `README.md`, `package.json` / `pyproject.toml` / `Cargo.toml`
+- ✅ `.github/workflows` (stan CI, pokrycie testami)
+- ✅ `CODEOWNERS` (współczynnik busa)
+- ✅ Commity z ostatnich 30 dni (aktywność)
+- ✅ Otwarte zgłoszenia (krytyczne błędy, prośby o funkcje)
+
+## 📊 Format wyjścia
+
+Agent wypiera zestandaryzowaną tabelę porównania:
+
+| # | Kandydat | Licencja | Stos | Aktywność / CI | Ryzyka / Prywatność | Werdykt |
+|---|---|---|---|---|---|---|
+| 1 | [owner/repo](https://github.com/owner/repo) | MIT | Python 3.11+ | Ostatni commit: 2 dni temu, CI zielone | Tylko lokalnie, bez telemetrii | **MVP pick** |
+| 2 | [owner/repo](https://github.com/owner/repo) | Apache-2.0 | Node 18+ | Ostatni commit: 1 tydzień temu, 3 otwarte krytyczne zgłoszenia | Telemetria chmurowa | Fallback |
+| 3 | [owner/repo](https://github.com/owner/repo) | GPL | Go 1.21 | Ostatni commit: 6 mies. temu, nieaktywne | Konflikt licencji | **Defer** |
+
+**Rekomendacja:** „Zainstaluj #1, jeśli [warunek], w przeciwnym razie #2, jeśli [warunek]"
+
+**HARD STOP:** Żadna instalacja, uruchomienie weryfikacyjne ani sonda `--dry-run` bez wyraźnej zgody użytkownika.
+
+## ❓ FAQ
+
+**P: Co jeśli żaden OSS nie spełnia moich wymagań?**
+O: Agent wyjaśni, dlaczego odrzucono kandydatów i zaproponuje albo minimalną niestandardową implementację, albo zweryfikowaną alternatywę non-OSS/API.
+
+**P: Czy mogę pominąć porównanie i od razu zainstalować najlepszego kandydata?**
+O: Nie. Agent wymusza HARD STOP — każde polecenie wymaga wyraźnej zgody przed uruchomieniem.
+
+**P: Czy skill działa offline?**
+O: Nie. Wymaga dostępu do sieci do GitHub i kuratowanych katalogów.
+
+**P: Czy mogę dostosować katalog list awesome?**
+O: Tak. Edytuj `skills/find-github-oss/SKILL.md`, aby dodać/usunąć URL-e katalogów lub kwalifikatory wyszukiwania.
 
 ## 🚀 Instalacja
 
@@ -21,6 +106,12 @@ Lokalnie w projekcie (zalecane):
 ```bash
 npx skills add retvil/find-github-oss --skill find-github-oss
 ```
+
+## 🤝 Wkład
+
+- Zgłaszaj bugi / prośby o funkcje przez [GitHub Issues](https://github.com/retvil/find-github-oss/issues)
+- Aportuj tłumaczenia do `docs/README.<lang>.md` i `docs/CHANGELOG.<lang>.md`
+- Propozycje nowych katalogów list awesome lub kryteriów weryfikacji
 
 ## 💖 Autor i wsparcie
 

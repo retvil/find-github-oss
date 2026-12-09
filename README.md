@@ -14,6 +14,91 @@
 - 🧪 **Code-level vetting:** inspects manifests, tests/CI, bus factor, lock-in, and hidden traps (telemetry, `postinstall` scripts).
 - 🛑 **Standardized Output & HARD STOP:** outputs a deterministic comparison table (**MVP pick**, **Fallback**, **Defer**) and blocks installs, verification runs, and `--dry-run` probes without explicit approval.
 
+## 📖 How to Use
+
+Install the skill, then ask your agent to find or compare open-source solutions:
+
+```
+"Find the best OSS for distributed task queues in Python"
+"Is this GitHub repo safe for production? <URL>"
+"Compare Celery vs RQ vs Dramatiq — MVP pick / Fallback / Defer"
+```
+
+The agent will:
+1. Check your project manifests to avoid conflicts.
+2. Search curated awesome-lists + GitHub.
+3. Vetting: bus factor, CI, telemetry, `postinstall` traps.
+4. Output a standardized comparison table.
+5. **STOP** — no install without your explicit approval.
+
+## 🔍 Search Strategy
+
+The skill uses a two-tier approach:
+
+**Tier 1: Curated Catalogs (10 awesome-lists)**
+- [Awesome meta-index](https://github.com/sindresorhus/awesome) — discover domain-specific lists
+- [MCP servers](https://github.com/punkpeye/awesome-mcp-servers)
+- [Public APIs](https://github.com/public-apis/public-apis)
+- [Build-your-own-x](https://github.com/codecrafters-io/build-your-own-x)
+- [Python](https://github.com/vinta/awesome-python)
+- [Node.js / TS](https://github.com/sindresorhus/awesome-nodejs)
+- [Go](https://github.com/avelino/awesome-go)
+- [CLI tools](https://github.com/agarrharr/awesome-cli-apps)
+- [Self-hosted / Docker](https://github.com/awesome-selfhosted/awesome-selfhosted)
+- [Security](https://github.com/sbilly/awesome-security)
+
+**Tier 2: Targeted GitHub Search**
+- Libraries: `<task> language:<lang> stars:>100`
+- MCP servers: `<tool> topic:mcp-server`
+- Architecture references: `<domain> stars:>200`
+- Niche domains: `awesome-<domain>` or `topic:awesome <domain>`
+
+## 🛡️ Vetting Criteria
+
+The agent **rejects** candidates with:
+- ❌ Archived / unmaintained repos
+- ❌ No CI, no tests, or failing CI
+- ❌ Bus factor = 1 (single inactive author)
+- ❌ Mandatory cloud telemetry or auth
+- ❌ Suspicious `postinstall` / build scripts
+- ❌ License conflicts (e.g., GPL in MIT project)
+- ❌ Heavy dependencies that don't fit your hardware
+
+The agent **inspects**:
+- ✅ `LICENSE`, `README.md`, `package.json` / `pyproject.toml` / `Cargo.toml`
+- ✅ `.github/workflows` (CI status, test coverage)
+- ✅ `CODEOWNERS` (bus factor)
+- ✅ Last 30 days of commits (activity)
+- ✅ Open issues (critical bugs, feature requests)
+
+## 📊 Output Format
+
+The agent outputs a standardized comparison table:
+
+| # | Candidate | License | Stack | Activity / CI | Risks / Privacy | Verdict |
+|---|---|---|---|---|---|---|
+| 1 | [owner/repo](https://github.com/owner/repo) | MIT | Python 3.11+ | Last commit: 2d ago, CI passing | Local-only, no telemetry | **MVP pick** |
+| 2 | [owner/repo](https://github.com/owner/repo) | Apache-2.0 | Node 18+ | Last commit: 1w ago, 3 open critical issues | Cloud telemetry | Fallback |
+| 3 | [owner/repo](https://github.com/owner/repo) | GPL | Go 1.21 | Last commit: 6mo ago, inactive | License conflict | **Defer** |
+
+**Recommendation:** "Install #1 if [condition], else #2 if [condition]"
+
+**HARD STOP:** No install, verification runs, or `--dry-run` probes without explicit user approval.
+
+## ❓ FAQ
+
+**Q: What if no OSS fits my requirements?**
+A: The agent will explain why candidates were rejected and propose either a minimal custom implementation or a vetted non-OSS/API alternative.
+
+**Q: Can I skip the comparison and just install the top candidate?**
+A: No. The agent enforces the HARD STOP — you must explicitly approve each command before it runs.
+
+**Q: Does the skill work offline?**
+A: No. It requires network access to GitHub and the curated catalogs.
+
+**Q: Can I customize the awesome-list catalog?**
+A: Yes. Edit `skills/find-github-oss/SKILL.md` to add/remove catalog URLs or search qualifiers.
+
 ## 🚀 Install
 
 Local to your project (recommended):
@@ -21,6 +106,12 @@ Local to your project (recommended):
 ```bash
 npx skills add retvil/find-github-oss --skill find-github-oss
 ```
+
+## 🤝 Contributing
+
+- Report bugs / feature requests via [GitHub Issues](https://github.com/retvil/find-github-oss/issues)
+- Contribute translations to `docs/README.<lang>.md` and `docs/CHANGELOG.<lang>.md`
+- Suggest new awesome-list catalogs or vetting criteria
 
 ## 💖 Author & support
 
