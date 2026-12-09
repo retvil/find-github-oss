@@ -1,6 +1,6 @@
 ---
 name: find-github-oss
-description: Search, verify, and compare open-source GitHub repositories, libraries, MCP servers, and CLI tools for a specific engineering task without blindly trusting star counts. Use when the user asks to find, vet, or compare an OSS GitHub repo / library / CLI / MCP server, or asks which OSS tool fits a task. Also triggers on phrases like "is this repo safe for production?", "compare 3 OSS options for X", "best OSS for <domain>".
+description: Search, verify, and compare open-source GitHub repositories, libraries, MCP servers, and CLI tools for a specific engineering task without blindly trusting star counts. Use when the user asks to find, vet, or compare an OSS GitHub repo / library / CLI / MCP server, or asks which OSS tool fits a task. Also triggers on "is this repo safe for production?", "compare 3 OSS options for X", "best OSS for <domain>", "is there a good open-source one for <task>?", "switch from X to something we can self-host", "architectural references from real OSS projects before building", and "best self-hosted alternative to a SaaS tool". Do NOT trigger on generic "best <package> for X" where the user has no open-source intent.
 ---
 
 # Find GitHub OSS
