@@ -15,6 +15,9 @@ SKILL_IMPROVEMENTS.md
 SKILL_IMPROVEMENTS_REVIEW.md
 FINAL_REVIEW.md
 
+# skill-creator eval workspaces (iteration outputs, not for release)
+find-github-oss-workspace/
+
 # Standard
 node_modules/
 *.log
