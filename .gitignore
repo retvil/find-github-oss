@@ -1,0 +1,10 @@
+# Working files for AI sessions (mimocode CLI)
+mimo.exe
+
+# Local tooling
+.mimocode/
+
+# Standard
+node_modules/
+*.log
+.DS_Store
