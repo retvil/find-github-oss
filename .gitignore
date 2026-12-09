@@ -4,6 +4,17 @@ mimo.exe
 # Local tooling
 .mimocode/
 
+# Artifacts
+*.zip
+
+# Working reports (internal, not for release)
+SKILLS_REPORT.md
+REVIEW_REPORT.md
+PROJECT_OVERVIEW.md
+SKILL_IMPROVEMENTS.md
+SKILL_IMPROVEMENTS_REVIEW.md
+FINAL_REVIEW.md
+
 # Standard
 node_modules/
 *.log

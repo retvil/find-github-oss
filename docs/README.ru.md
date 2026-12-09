@@ -128,3 +128,4 @@ npx skills add retvil/find-github-oss --skill find-github-oss
 ## 📄 Лицензия
 
 MIT
+
