@@ -4,16 +4,8 @@
 
 [🇬🇧 English](../CHANGELOG.md) | [🇷🇺 Русский](CHANGELOG.ru.md) | [🇺🇦 Українська](CHANGELOG.uk.md) | [🇰🇿 Қазақша](CHANGELOG.kk.md) | [🇩🇪 Deutsch](CHANGELOG.de.md) | [🇫🇷 Français](CHANGELOG.fr.md) | [🇪🇸 Español](CHANGELOG.es.md) | [🇯🇵 日本語](CHANGELOG.ja.md) | [🇵🇱 Polski](CHANGELOG.pl.md) | [🇹🇷 Türkçe](CHANGELOG.tr.md) | [🇨🇳 中文](CHANGELOG.zh.md) | **[🇹🇼 繁體中文](CHANGELOG.zh-TW.md)**
 
-## 🚀 [0.1.2] - 2026-12-09
+## 🚀 [0.1.4] - 2026-12-09
+- 📚 Expanded curated awesome-list catalog (`awesome`, `awesome-python`, `awesome-nodejs`, `awesome-go`, `awesome-cli-apps`, `awesome-selfhosted`, `awesome-security`) + dynamic `awesome-<domain>` search.
 
-### ✨ Improved
-
-- 🔗 Added direct URLs to `awesome-mcp-servers`, `public-apis`, and `build-your-own-x`.
-- 🧪 Added tests/CI and `postinstall`/build-script checks to strict filtering.
-- 📊 Added a standard comparison table template (`MVP pick` / `Fallback` / `Defer`).
-
-## [0.1.1] - 2026-12-09
-- 🎯 Added `When to Use This Skill`, search qualifiers, hidden-trap checks, and `When Nothing Fits`.
-
-## [0.1.0] - 2026-12-09
-- 🎉 Initial release of `find-github-oss`.
+## [0.1.3] - 2026-12-09
+- 🧩 Project manifest check, bus-factor & lock-in assessment, example table row.
