@@ -8,10 +8,11 @@
 
 ## ✨ What it does
 
-- 🎯 **Clear triggers & project context:** checks existing project manifests first to avoid conflicts and duplicates.
-- 🔍 **Curated awesome-lists & dynamic search:** direct links to `awesome`, `awesome-mcp-servers`, `public-apis`, `build-your-own-x`, `awesome-python`, `awesome-nodejs`, `awesome-go`, `awesome-cli-apps`, `awesome-selfhosted`, `awesome-security` + `awesome-<domain>` search.
-- 🧪 **Code-level vetting:** inspects manifests, tests/CI, bus factor, lock-in, and hidden traps (telemetry, OS-incompatible extras, `postinstall` scripts).
-- ⚖️ **Comparison table & STOP:** outputs a structured table (**MVP pick**, **Fallback**, **Defer**) and stops before installing anything.
+- ⚡ **TL;DR & Decision Framework:** fast 5-step workflow plus a clear matrix mapping user tasks to search channels and GitHub qualifiers.
+- 🎯 **Project context & Edge Cases:** checks manifests first; handles named repos (vetting-only), privacy-sensitive projects, and heavy dependencies.
+- 🔍 **Curated awesome-lists & dynamic search:** direct links to 10 key catalogs + `awesome-<domain>` search.
+- 🧪 **Code-level vetting:** inspects manifests, tests/CI, bus factor, lock-in, and hidden traps (telemetry, `postinstall` scripts).
+- 🛑 **Standardized Output & HARD STOP:** outputs a deterministic comparison table (**MVP pick**, **Fallback**, **Defer**) and blocks installs, verification runs, and `--dry-run` probes without explicit approval.
 
 ## 🚀 Install
 

@@ -2,16 +2,17 @@
 
 [![Release](https://img.shields.io/github/v/release/retvil/find-github-oss?sort=date)](https://github.com/retvil/find-github-oss/releases) [![License MIT](https://img.shields.io/badge/license-MIT-green)](../LICENSE) [![Skill](https://img.shields.io/badge/skill-find--github--oss-blue)](../skills/find-github-oss/SKILL.md) [![Clients](https://img.shields.io/badge/clients-Claude%20Code%20%7C%20OpenCode%20%7C%20Cline-purple)](../README.md)
 
-**ЖИ-агентке арналған скилл: GitHub-тағы open-source шешімдерді (кітапханалар, CLI, MCP-серверлер) жұлдыз санына соқыр сенбей, код бойынша іздеу, тексеру және салыстыру.**
+**ЖИ-агентке арналған скилл: GitHub-тағы open-source шешімдерді код бойынша іздеу, тексеру және салыстыру.**
 
 [🇬🇧 English](../README.md) | [🇷🇺 Русский](README.ru.md) | [🇺🇦 Українська](README.uk.md) | **[🇰🇿 Қазақша](README.kk.md)** | [🇩🇪 Deutsch](README.de.md) | [🇫🇷 Français](README.fr.md) | [🇪🇸 Español](README.es.md) | [🇯🇵 日本語](README.ja.md) | [🇵🇱 Polski](README.pl.md) | [🇹🇷 Türkçe](README.tr.md) | [🇨🇳 中文](README.zh.md) | [🇹🇼 繁體中文](README.zh-TW.md)
 
 ## ✨ Не істейді
 
-- 🎯 **Нақты триггерлер мен жоба контексті:** қақтығыстарды болдырмау үшін алдымен жоба манифесттерін тексереді.
-- 🔍 **Awesome-тізімдер және қосымша іздеу:** негізгі каталогтарға тікелей сілтемелер + `awesome-<domain>` іздеуі.
-- 🧪 **Код деңгейінде тексеру:** манифесттер, тест/CI, bus factor, lock-in және жасырын тәуекелдер.
-- ⚖️ **Салыстыру кестесі және ТОҚТА:** **MVP таңдауы**, **резерв**, **кейінге қалдыру** кестесін беріп, орнатусыз тоқтайды.
+- ⚡ **TL;DR және Decision Framework:** 5 қадамдық цикл және іздеу арнасын таңдау кестесі.
+- 🎯 **Контекст және Edge Cases:** манифесттерді тексеру, нақты репо (vetting-only), құпиялылық, ауыр тәуекелдер.
+- 🔍 **Awesome-тізімдер:** 10 каталог + `awesome-<domain>`.
+- 🧪 **Код деңгейінде тексеру:** манифесттер, CI, bus factor, `postinstall`.
+- 🛑 **Бірыңғай формат және HARD STOP:** кесте (**MVP pick / Fallback / Defer**) және рұқсатсыз орнатуға тыйым.
 
 ## 🚀 Орнату
 

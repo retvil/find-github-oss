@@ -2,16 +2,17 @@
 
 [![Release](https://img.shields.io/github/v/release/retvil/find-github-oss?sort=date)](https://github.com/retvil/find-github-oss/releases) [![License MIT](https://img.shields.io/badge/license-MIT-green)](../LICENSE) [![Skill](https://img.shields.io/badge/skill-find--github--oss-blue)](../skills/find-github-oss/SKILL.md) [![Clients](https://img.shields.io/badge/clients-Claude%20Code%20%7C%20OpenCode%20%7C%20Cline-purple)](../README.md)
 
-**Skill para agentes de IA: buscar, verificar en el código y comparar repositorios open-source en GitHub (librerías, CLI, servidores MCP) sin confiar ciegamente en las estrellas.**
+**Skill para agentes de IA: buscar, verificar en el código y comparar repositorios open-source en GitHub sin confiar ciegamente en las estrellas.**
 
 [🇬🇧 English](../README.md) | [🇷🇺 Русский](README.ru.md) | [🇺🇦 Українська](README.uk.md) | [🇰🇿 Қазақша](README.kk.md) | [🇩🇪 Deutsch](README.de.md) | [🇫🇷 Français](README.fr.md) | **[🇪🇸 Español](README.es.md)** | [🇯🇵 日本語](README.ja.md) | [🇵🇱 Polski](README.pl.md) | [🇹🇷 Türkçe](README.tr.md) | [🇨🇳 中文](README.zh.md) | [🇹🇼 繁體中文](README.zh-TW.md)
 
 ## ✨ Qué hace
 
-- 🎯 **Disparadores claros y contexto:** revisa primero los manifiestos del proyecto para evitar conflictos y duplicados.
-- 🔍 **Listas awesome y búsqueda:** enlaces directos a catálogos clave + búsqueda dinámica `awesome-<domain>`.
-- 🧪 **Revisión de código:** analiza manifiestos, tests/CI, bus factor, lock-in y trampas ocultas (telemetría, scripts `postinstall`).
-- ⚖️ **Tabla comparativa y STOP:** entrega una tabla (**MVP pick**, **Fallback**, **Defer**) y se detiene antes de instalar nada.
+- ⚡ **TL;DR y Decision Framework:** flujo rápido de 5 pasos + matriz de búsqueda.
+- 🎯 **Contexto y Edge Cases:** manifiestos, repo nombrado (vetting-only), privacidad, dependencias pesadas.
+- 🔍 **Listas awesome:** 10 catálogos + `awesome-<domain>`.
+- 🧪 **Revisión de código:** manifiestos, CI, bus factor, lock-in, `postinstall`.
+- 🛑 **Formato estándar y HARD STOP:** tabla (**MVP pick / Fallback / Defer**) y bloqueo sin aprobación explícita.
 
 ## 🚀 Instalación
 

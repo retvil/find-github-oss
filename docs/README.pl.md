@@ -2,16 +2,17 @@
 
 [![Release](https://img.shields.io/github/v/release/retvil/find-github-oss?sort=date)](https://github.com/retvil/find-github-oss/releases) [![License MIT](https://img.shields.io/badge/license-MIT-green)](../LICENSE) [![Skill](https://img.shields.io/badge/skill-find--github--oss-blue)](../skills/find-github-oss/SKILL.md) [![Clients](https://img.shields.io/badge/clients-Claude%20Code%20%7C%20OpenCode%20%7C%20Cline-purple)](../README.md)
 
-**Skill dla agenta AI: wyszukiwanie, weryfikacja w kodzie i porównywanie projektów open-source na GitHubie (biblioteki, CLI, serwery MCP) bez ślepego zaufania do gwiazdek.**
+**Skill dla agenta AI: wyszukiwanie, weryfikacja w kodzie i porównywanie projektów open-source na GitHubie.**
 
 [🇬🇧 English](../README.md) | [🇷🇺 Русский](README.ru.md) | [🇺🇦 Українська](README.uk.md) | [🇰🇿 Қазақша](README.kk.md) | [🇩🇪 Deutsch](README.de.md) | [🇫🇷 Français](README.fr.md) | [🇪🇸 Español](README.es.md) | [🇯🇵 日本語](README.ja.md) | **[🇵🇱 Polski](README.pl.md)** | [🇹🇷 Türkçe](README.tr.md) | [🇨🇳 中文](README.zh.md) | [🇹🇼 繁體中文](README.zh-TW.md)
 
 ## ✨ Co robi
 
-- 🎯 **Jasne wyzwalacze i kontekst:** najpierw sprawdza manifesty projektu, by uniknąć konfliktów i duplikatów.
-- 🔍 **Listy awesome i wyszukiwanie:** bezpośrednie linki do kluczowych katalogów + wyszukiwanie `awesome-<domain>`.
-- 🧪 **Weryfikacja kodu:** sprawdza manifesty, testy/CI, bus factor, lock-in i ukryte pułapki (telemetria, skrypty `postinstall`).
-- ⚖️ **Tabela porównawcza i STOP:** generuje tabelę (**MVP pick**, **Fallback**, **Defer**) i zatrzymuje się przed instalacją.
+- ⚡ **TL;DR i Decision Framework:** szybki 5-etapowy proces + tabela kanałów wyszukiwania.
+- 🎯 **Kontekst i Edge Cases:** manifesty, wskazane repo (vetting-only), prywatność, ciężkie zależności.
+- 🔍 **Listy awesome:** 10 katalogów + `awesome-<domain>`.
+- 🧪 **Weryfikacja kodu:** manifesty, CI, bus factor, `postinstall`.
+- 🛑 **Standardowy format i HARD STOP:** tabela (**MVP pick / Fallback / Defer**) i blokada bez wyraźnej zgody.
 
 ## 🚀 Instalacja
 

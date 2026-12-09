@@ -4,25 +4,16 @@
 
 [🇬🇧 English](../CHANGELOG.md) | [🇷🇺 Русский](CHANGELOG.ru.md) | [🇺🇦 Українська](CHANGELOG.uk.md) | [🇰🇿 Қазақша](CHANGELOG.kk.md) | [🇩🇪 Deutsch](CHANGELOG.de.md) | [🇫🇷 Français](CHANGELOG.fr.md) | [🇪🇸 Español](CHANGELOG.es.md) | [🇯🇵 日本語](CHANGELOG.ja.md) | [🇵🇱 Polski](CHANGELOG.pl.md) | [🇹🇷 Türkçe](CHANGELOG.tr.md) | [🇨🇳 中文](CHANGELOG.zh.md) | **[🇹🇼 繁體中文](CHANGELOG.zh-TW.md)**
 
-## 🚀 [0.1.5] - 2026-12-09
+## 🚀 [0.2.0] - 2026-12-09
 
 ### ✨ 新增與改進
 
-- 🌍 提供 12 種語言的完整 README 與 CHANGELOG。
-- 📚 擴展 awesome 精選目錄並加入 `awesome-<domain>` 動態搜尋。
-- 🧩 增加專案清單衝突檢查、bus factor 與 lock-in 評估。
+- ⚡ 新增 `TL;DR` 與 `Decision Framework`。
+- 🛡️ 第 5 步升級為 `HARD STOP`（禁止驗證性執行與 `--dry-run`）。
+- 🧩 新增邊界情況與標準化對比表。
 
-## [0.1.4] - 2026-12-09
-- 📚 Expanded awesome-list catalog + dynamic `awesome-<domain>` search.
-
-## [0.1.3] - 2026-12-09
-- 🧩 Project manifest check, bus-factor & lock-in assessment, example table row.
-
-## [0.1.2] - 2026-12-09
-- 🔗 Direct catalog URLs, tests/CI & `postinstall` checks, comparison table.
-
-## [0.1.1] - 2026-12-09
-- 🎯 `When to Use This Skill`, search qualifiers, `When Nothing Fits`.
+## [0.1.5] - 2026-12-09
+- 🌍 Full 12-language README and CHANGELOG translations.
 
 ## [0.1.0] - 2026-12-09
 - 🎉 Initial release of `find-github-oss`.
