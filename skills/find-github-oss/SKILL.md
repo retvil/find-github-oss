@@ -27,7 +27,10 @@ Before searching, identify:
 - Hardware or runtime limits (VRAM, CPU, no Docker, etc.)
 
 ### 2. Targeted Search
-- Check relevant curated catalogs first if applicable (`awesome-mcp-servers`, `public-apis`, `build-your-own-x`).
+- Check relevant curated catalogs first if applicable:
+  - MCP servers: https://github.com/punkpeye/awesome-mcp-servers
+  - Public APIs: https://github.com/public-apis/public-apis
+  - Architecture / build-from-scratch references: https://github.com/codecrafters-io/build-your-own-x
 - Run focused GitHub searches by keywords and qualifiers:
   - Libraries/CLI: `<task> language:<lang>`
   - MCP servers: `<tool> topic:mcp-server`
@@ -36,16 +39,18 @@ Before searching, identify:
 ### 3. Strict Filtering (Do Not Trust Star Counts Blindly)
 Reject noise and inspect real code:
 - **Skip** archived repositories, unmaintained projects, and empty wrappers.
-- **Check activity:** recent meaningful commits/releases and unresolved critical issues.
+- **Check activity & health:** recent meaningful commits/releases, open critical issues, and presence of tests/CI.
 - **Inspect manifests and code:** read `pyproject.toml`, `package.json`, `Cargo.toml`, `Dockerfile`, and `LICENSE` — not just `README.md`.
-- **Check hidden traps:** OS-incompatible extras, mandatory cloud telemetry, or heavy transitive dependencies.
+- **Check hidden traps:** OS-incompatible extras, mandatory cloud telemetry, heavy transitive dependencies, or suspicious `postinstall`/build scripts.
 
 ### 4. Compare Up to 3 Candidates
-Present a concise comparison with:
-- Repository link, license, stack, and maintenance status
-- Pros, cons, and integration effort
-- Privacy / external data implications
-- Explicit verdict: **MVP pick**, **Fallback**, and **What to defer**
+Present a concise table plus brief notes:
+
+| Candidate | License | Stack | Activity / CI | Risks / Privacy | Verdict |
+| --- | --- | --- | --- | --- | --- |
+| ... | ... | ... | ... | ... | **MVP pick** / **Fallback** / **Defer** |
+
+Explicitly state **MVP pick**, **Fallback**, and **What to defer**.
 
 ### 5. STOP Before Modifying Anything
 Do **not** run `pip install`, `npm install`, `npx skills add`, or edit project files without explicit user confirmation.

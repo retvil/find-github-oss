@@ -9,9 +9,9 @@
 ## ✨ What it does
 
 - 🎯 **Clear triggers:** activates when searching libraries, CLI tools, MCP servers, or OSS references.
-- 🔍 **Targeted search:** uses curated catalogs (`awesome-mcp-servers`, `public-apis`, `build-your-own-x`) and GitHub qualifiers.
-- 🧪 **Code-level vetting:** inspects manifests (`pyproject.toml`, `package.json`, `LICENSE`) and hidden traps (telemetry, OS-incompatible extras).
-- ⚖️ **Structured verdict:** compares up to 3 candidates with **MVP pick**, **Fallback**, and **What to defer**, then **STOPS** before installing anything.
+- 🔍 **Direct catalogs & qualifiers:** links directly to `awesome-mcp-servers`, `public-apis`, and `build-your-own-x`, plus GitHub search qualifiers.
+- 🧪 **Code-level vetting:** inspects manifests, tests/CI, and hidden traps (telemetry, OS-incompatible extras, suspicious `postinstall` scripts).
+- ⚖️ **Comparison table & STOP:** outputs a structured comparison table (**MVP pick**, **Fallback**, **Defer**) and stops before installing anything.
 
 ## 🚀 Install
 
