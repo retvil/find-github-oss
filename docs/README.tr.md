@@ -12,7 +12,9 @@
 - 🎯 **Proje bağlamı ve kenar durumları:** önce manifesto dosyalarını denetler; adlandırılmış depolar (sadece doğrulama), gizliliğe duyarlı projeler ve ağır bağımlılıkları ele alır.
 - 🔍 **Özenle seçilmiş awesome-listesi ve dinamik arama:** 10 temel kataloğa doğrudan bağlantı + `awesome-<domain>` araması.
 - 🧪 **Kod düzeyinde doğrulama:** manifestolar, test/CI, bus faktörü, kilitlenme ve gizli tuzakları (telemetri, `postinstall` betikleri) denetler.
-- 🛑 **Standart çıktı ve HARD STOP:** deterministik bir karşılaştırma tablosu (**MVP pick**, **Fallback**, **Defer**) üretir; açık onay olmadan kurulumları, doğrulama çalıştırmalarını ve `--dry-run` taramalarını engeller.
+- 🛑 **Standart çıktı ve HARD STOP:** deterministik bir karşılaştırma tablosu (**MVP pick**, **Fallback**, **Defer** + isteğe bağlı runner-uplar "Also worth considering") üretir; açık onay olmadan kurulumları, doğrulama çalıştırmalarını ve `--dry-run` taramalarını engeller.
+- 📋 **Tek depo kararı:** "Bu depo güvenli mi?" istekleri için adanmış şablon (License / Activity / Bus factor / CI / Risks / Production-safe?).
+- 🚀 **Daha açık tetikleyiciler:** açıklama, tetiklenme eksikliğini azaltmak için açık tetikleyici cümleler içerir.
 
 ## 📖 Nasıl kullanılır
 
@@ -22,6 +24,7 @@ Skill'i kurun, ardından ajanımdan açık kaynak çözümler bulmasını veya k
 "Python için dağıtık görev kuyrukları için en iyi OSS'i bul"
 "Bu GitHub deposu üretim için güvenli mi? <URL>"
 "Celery vs RQ vs Dramatiq karşılaştır — MVP pick / Fallback / Defer"
+"SaaS panelimize en iyi self-hosted alternatif hangisi?"
 ```
 
 Ajan:
@@ -82,8 +85,20 @@ Ajan standartlaştırılmış bir karşılaştırma tablosu üretir:
 | 1 | [owner/repo](https://github.com/owner/repo) | MIT | Python 3.11+ | Son commit: 2 gün önce, CI yeşil | Sadece yerel, telemetrisiz | **MVP pick** |
 | 2 | [owner/repo](https://github.com/owner/repo) | Apache-2.0 | Node 18+ | Son commit: 1 hafta önce, 3 açık kritik sorun | Bulut telemetrisi | Fallback |
 | 3 | [owner/repo](https://github.com/owner/repo) | GPL | Go 1.21 | Son commit: 6 ay önce, pasif | Lisans çakışması | **Defer** |
+| — | [owner/repo](https://github.com/owner/repo) | [lisans] | [yığın] | [aktivite] | [riskler] | Also worth considering |
 
 **Öneri:** "[Koşul] ise #1'i kur, yoksa [koşul] ise #2'yi kur"
+
+"Bu tek depo güvenli mi?" istekleri için ajan **tek depo kararı** şablonunu kullanır:
+
+| Sinyal | Bulgu |
+|---|---|
+| License | [SPDX + 1 satır not] |
+| Activity | [son commit, sürüm sıklığı] |
+| Bus factor | [90 gün içinde n katkıcı] |
+| CI / testler | [workflows, kapsam] |
+| Temel riskler | [telemetri, postinstall, kilitlenme] |
+| Production-safe? | **Evet / Hayır / Defer** + 1 satır gerekçe |
 
 **HARD STOP:** Kullanıcıdan açık onay almadan kurulum, doğrulama çalıştırması veya `--dry-run` taraması yapılmaz.
 

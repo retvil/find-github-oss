@@ -12,7 +12,9 @@
 - 🎯 **Contexto del proyecto y Edge Cases:** primero revisa los manifiestos; maneja repos nombrados (solo verificación), proyectos sensibles a la privacidad y dependencias pesadas.
 - 🔍 **Listas awesome curadas y búsqueda dinámica:** enlaces directos a 10 catálogos clave + búsqueda `awesome-<domain>`.
 - 🧪 **Verificación a nivel de código:** inspecciona manifiestos, pruebas/CI, bus factor, bloqueo y trampas ocultas (telemetría, scripts `postinstall`).
-- 🛑 **Salida estandarizada y HARD STOP:** emite una tabla de comparación determinista (**MVP pick**, **Fallback**, **Defer**) y bloquea instalaciones, ejecuciones de verificación y sondas `--dry-run` sin aprobación explícita.
+- 🛑 **Salida estandarizada y HARD STOP:** emite una tabla de comparación determinista (**MVP pick**, **Fallback**, **Defer** + runner-ups opcionales « Also worth considering ») y bloquea instalaciones, ejecuciones de verificación y sondas `--dry-run` sin aprobación explícita.
+- 📋 **Veredicto para un solo repo:** plantilla dedicada (License / Activity / Bus factor / CI / Risks / Production-safe?) para las peticiones «¿es seguro este repo?».
+- 🚀 **Disparadores más explícitos:** la descripción incluye frases de disparador explícitas para reducir el subdisparado.
 
 ## 📖 Cómo usarlo
 
@@ -22,6 +24,7 @@ Instala el skill y luego pide a tu agente que busque o compare soluciones open-s
 "Encuentra el mejor OSS para colas de tareas distribuidas en Python"
 "¿Este repo de GitHub es seguro para producción? <URL>"
 "Compara Celery vs RQ vs Dramatiq — MVP pick / Fallback / Defer"
+"¿Qué alternativa autoalojada a nuestro dashboard SaaS debería usar?"
 ```
 
 El agente:
@@ -82,8 +85,20 @@ El agente emite una tabla de comparación estandarizada:
 | 1 | [owner/repo](https://github.com/owner/repo) | MIT | Python 3.11+ | Último commit: hace 2 d, CI verde | Solo local, sin telemetría | **MVP pick** |
 | 2 | [owner/repo](https://github.com/owner/repo) | Apache-2.0 | Node 18+ | Último commit: hace 1 sem, 3 issues críticos abiertos | Telemetría de nube | Fallback |
 | 3 | [owner/repo](https://github.com/owner/repo) | GPL | Go 1.21 | Último commit: hace 6 meses, inactivo | Conflicto de licencia | **Defer** |
+| — | [owner/repo](https://github.com/owner/repo) | [licencia] | [stack] | [actividad] | [riesgos] | Also worth considering |
 
 **Recomendación:** «Instala #1 si [condición], si no #2 si [condición]»
+
+Para las peticiones «¿es seguro este repo?», el agente usa una plantilla de **veredicto para un solo repo**:
+
+| Señal | Hallazgo |
+|---|---|
+| License | [SPDX + nota de una línea] |
+| Activity | [último commit, cadencia de releases] |
+| Bus factor | [n contribuidores en 90 d.] |
+| CI / tests | [workflows, cobertura] |
+| Riesgos clave | [telemetría, postinstall, lock-in] |
+| Production-safe? | **Sí / No / Defer** + razón de una línea |
 
 **HARD STOP:** No se permite ninguna instalación, ejecución de verificación ni sonda `--dry-run` sin aprobación explícita del usuario.
 

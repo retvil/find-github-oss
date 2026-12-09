@@ -4,6 +4,15 @@
 
 **[🇬🇧 English](CHANGELOG.md)** | [🇷🇺 Русский](docs/CHANGELOG.ru.md) | [🇺🇦 Українська](docs/CHANGELOG.uk.md) | [🇰🇿 Қазақша](docs/CHANGELOG.kk.md) | [🇩🇪 Deutsch](docs/CHANGELOG.de.md) | [🇫🇷 Français](docs/CHANGELOG.fr.md) | [🇪🇸 Español](docs/CHANGELOG.es.md) | [🇯🇵 日本語](docs/CHANGELOG.ja.md) | [🇵🇱 Polski](docs/CHANGELOG.pl.md) | [🇹🇷 Türkçe](docs/CHANGELOG.tr.md) | [🇨🇳 中文](docs/CHANGELOG.zh.md) | [🇹🇼 繁體中文](docs/CHANGELOG.zh-TW.md)
 
+## 🚀 [0.4.0] - 2026-12-09
+
+### ✨ Added & Improved
+
+- 📋 **Single-repo verdict template** — dedicated License / Activity / Bus factor / CI / Risks / Production-safe? shape for "is this repo safe?" requests (no more improvising a 3-candidate table for one repo).
+- 🚀 **Pushy triggering** — description now carries explicit trigger phrases ("is this repo safe for prod?", "compare 3 OSS options for X", "best self-hosted alternative to a SaaS tool") to reduce undertriggering.
+- 🧩 **Runner-ups** — output template allows 1–2 extra rows marked "Also worth considering" (not forced Defer) when the user wants a broader view than 3 candidates.
+- 📖 **WHY not caps** — 4–5 rigid caps/MUST spots rephrased as reasoning; HARD STOP kept as the one safety gate that benefits from emphasis.
+
 ## 🚀 [0.3.0] - 2026-12-09
 
 ### ✨ Added & Improved

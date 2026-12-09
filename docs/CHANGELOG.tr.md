@@ -4,6 +4,15 @@
 
 [🇬🇧 English](../CHANGELOG.md) | [🇷🇺 Русский](CHANGELOG.ru.md) | [🇺🇦 Українська](CHANGELOG.uk.md) | [🇰🇿 Қазақша](CHANGELOG.kk.md) | [🇩🇪 Deutsch](CHANGELOG.de.md) | [🇫🇷 Français](CHANGELOG.fr.md) | [🇪🇸 Español](CHANGELOG.es.md) | [🇯🇵 日本語](CHANGELOG.ja.md) | [🇵🇱 Polski](CHANGELOG.pl.md) | **[🇹🇷 Türkçe](CHANGELOG.tr.md)** | [🇨🇳 中文](CHANGELOG.zh.md) | [🇹🇼 繁體中文](CHANGELOG.zh-TW.md)
 
+## 🚀 [0.4.0] - 2026-12-09
+
+### ✨ Eklendi ve iyileştirildi
+
+- 📋 **Tek depo karar şablonu** — „bu depo güvenli mi?” istekleri için adanmış şekil (License / Activity / Bus factor / CI / Risks / Production-safe?); artık tek depo için 3 adaylık tablo uydurma yok.
+- 🚀 **Daha açık tetikleyiciler** — açıklama artık açık tetikleyici cümleler içerir („bu depo prod için güvenli mi?”, „X için 3 OSS seçeneği karşılaştır”, „SaaS aracına en iyi self-hosted alternatif”), tetiklenme eksikliğini azaltmak için.
+- 🧩 **Runner-uplar** — çıktı şablonu, kullanıcının 3 adaydan daha geniş bir görüş istemesi durumunda „Also worth considering” (zorunlu Defer değil) işaretli 1–2 ek satıra izin verir.
+- 📖 **WHY, caps yerine** — 4–5 kısıt caps/MUST yeri gerekçeleme olarak yeniden formüle edildi; HARD STOP, vurgudan gerçekten fayda gören tek güvenlik kapısı olarak korundu.
+
 ## 🚀 [0.3.0] - 2026-12-09
 
 ### ✨ Eklendi ve iyileştirildi

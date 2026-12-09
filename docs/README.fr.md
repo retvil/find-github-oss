@@ -12,7 +12,9 @@
 - 🎯 **Contexte du projet & cas limites :** vérifie d'abord les manifestes ; gère les dépôts nommés (vetting-only), les projets sensibles à la confidentialité et les dépendances lourdes.
 - 🔍 **Listes awesome curatées & recherche dynamique :** liens directs vers 10 catalogues clés + recherche `awesome-<domain>`.
 - 🧪 **Vérification au niveau du code :** inspecte manifestes, tests/CI, bus factor, verrouillage et pièges cachés (télémétrie, scripts `postinstall`).
-- 🛑 **Sortie standardisée & HARD STOP :** produit un tableau de comparaison déterministe (**MVP pick**, **Fallback**, **Defer**) et bloque les installations, les exécutions de vérification et les sondes `--dry-run` sans approbation explicite.
+- 🛑 **Sortie standardisée & HARD STOP :** produit un tableau de comparaison déterministe (**MVP pick**, **Fallback**, **Defer** + runner-ups optionnels « Also worth considerin g ») et bloque les installations, les exécutions de vérification et les sondes `--dry-run` sans approbation explicite.
+- 📋 **Verdict mono-dépôt** : modèle dédié (License / Activity / Bus factor / CI / Risks / Production-safe?) pour les demandes « ce dépôt est-il sûr ? ».
+- 🚀 **Déclenchement plus explicite :** la description porte des phrases de déclenchement explicites pour réduire le sous-déclenchement.
 
 ## 📖 Comment l'utiliser
 
@@ -22,6 +24,7 @@ Installez le skill, puis demandez à votre agent de trouver ou de comparer des s
 "Trouve le meilleur OSS pour des files de tâches distribuées en Python"
 "Ce dépôt GitHub est-il sûr pour la production ? <URL>"
 "Compare Celery vs RQ vs Dramatiq — MVP pick / Fallback / Defer"
+"Quelle alternative auto-hébergée à notre dashboard SaaS devrais-je utiliser ?"
 ```
 
 L'agent :
@@ -82,8 +85,20 @@ L'agent produit un tableau de comparaison standardisé :
 | 1 | [owner/repo](https://github.com/owner/repo) | MIT | Python 3.11+ | Dernier commit : il y a 2 j, CI vert | Local uniquement, pas de télémétrie | **MVP pick** |
 | 2 | [owner/repo](https://github.com/owner/repo) | Apache-2.0 | Node 18+ | Dernier commit : il y a 1 sem, 3 issues critiques ouvertes | Télémétrie cloud | Fallback |
 | 3 | [owner/repo](https://github.com/owner/repo) | GPL | Go 1.21 | Dernier commit : il y a 6 mois, inactif | Conflit de licence | **Defer** |
+| — | [owner/repo](https://github.com/owner/repo) | [licence] | [stack] | [activité] | [risques] | Also worth considering |
 
 **Recommandation :** « Installez #1 si [condition], sinon #2 si [condition] »
+
+Pour les tâches « est-ce que ce dépôt est sûr ? », l'agent utilise un modèle de **verdict mono-dépôt** :
+
+| Signal | Constat |
+|---|---|
+| License | [SPDX + note d'une ligne] |
+| Activity | [dernier commit, cadence de releases] |
+| Bus factor | [n contributeurs sur les 90 j.] |
+| CI / tests | [workflows, couverture] |
+| Risques clés | [télémétrie, postinstall, lock-in] |
+| Production-safe? | **Oui / Non / Defer** + raison d'une ligne |
 
 **HARD STOP :** Aucune installation, exécution de vérification ni sonde `--dry-run` sans approbation explicite de l'utilisateur.
 

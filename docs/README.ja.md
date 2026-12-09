@@ -12,7 +12,9 @@
 - 🎯 **プロジェクトコンテキストと Edge Cases:** まずマニフェストを確認; 指定リポジトリ（vetting-only）、プライバシー重視プロジェクト、重い依存関係を処理。
 - 🔍 **厳選 awesome リストと動的検索:** 主要10カタログへの直接リンク + `awesome-<domain>` 検索。
 - 🧪 **コードレベルでの検証:** マニフェスト、テスト/CI、バス係数、ロックイン、隠れた罠（テレメトリ、`postinstall` スクリプト）を調べます。
-- 🛑 **標準化された出力と HARD STOP:** 決定的な比較表（**MVP pick**、**Fallback**、**Defer**）を出力し、明示的な承認なしにインストール、検証実行、`--dry-run` プローブをブロックします。
+- 🛑 **標準化された出力と HARD STOP:** 決定的な比較表（**MVP pick**、**Fallback**、**Defer** + 任意の runner-ups「Also worth considering」）を出力し、明示的な承認なしにインストール、検証実行、`--dry-run` プローブをブロックします。
+- 📋 **単一リポジトリ判定:** 「このリポジトリは安全？」というリクエストに特化したテンプレート（License / Activity / Bus factor / CI / Risks / Production-safe?）。
+- 🚀 **トリガーをより顕在化:** 説明文に明示的なトリガーフレーズを含め、トリガー不足を削減。
 
 ## 📖 使い方
 
@@ -22,6 +24,7 @@
 "Python用の分散タスクキューに最適なOSSをさがして"
 "この GitHub リポジトリは本番環境で安全？<URL>"
 "Celery vs RQ vs Dramatiq を比較 — MVP pick / Fallback / Defer"
+"自社の SaaS ダッシュボードのセルフホスト代替としてどれを使うべき?"
 ```
 
 エージェントの動作:
@@ -82,8 +85,20 @@
 | 1 | [owner/repo](https://github.com/owner/repo) | MIT | Python 3.11+ | 最終コミット: 2日前、CI 成功 | ローカルのみ、テレメトリなし | **MVP pick** |
 | 2 | [owner/repo](https://github.com/owner/repo) | Apache-2.0 | Node 18+ | 最終コミット: 1週間前、未解決の重大 issue 3件 | クラウドテレメトリ | Fallback |
 | 3 | [owner/repo](https://github.com/owner/repo) | GPL | Go 1.21 | 最終コミット: 6ヶ月前、非活動 | ライセンス競合 | **Defer** |
+| — | [owner/repo](https://github.com/owner/repo) | [ライセンス] | [スタック] | [活動状況] | [リスク] | Also worth considering |
 
 **推奨:** 「[条件] の場合は #1 をインストール、そうでなければ [条件] の場合は #2」
+
+「この 1 つのリポジトリは安全か?」というリクエストでは、**単一リポジトリ判定**テンプレートを使います:
+
+| シグナル | 判定 |
+|---|---|
+| License | [SPDX + 1行の注] |
+| Activity | [最終コミット、リリース頻度] |
+| Bus factor | [直近 90日間のコントリビュータ数 n] |
+| CI / テスト | [ワークフロー、カバレッジ] |
+| 主なリスク | [テレメトリ、postinstall、ロックイン] |
+| Production-safe? | **Yes / No / Defer** + 1行の理由 |
 
 **HARD STOP:** ユーザーの明示的な承認なしに、インストール・検証実行・`--dry-run` プローブは行いません。
 

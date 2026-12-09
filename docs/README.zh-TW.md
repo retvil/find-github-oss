@@ -12,7 +12,9 @@
 - 🎯 **專案上下文與邊界情況：** 先檢查 manifest；支援指定倉庫（純稽核）、隱私敏感專案與重型相依性情境。
 - 🔍 **精選 awesome 目錄與動態搜尋：** 直接連結 10 個核心目錄 + `awesome-<domain>` 搜尋。
 - 🧪 **程式碼級篩選：** 檢查 manifest、測試/CI、bus factor、鎖定風險及隱藏陷阱（遙測、`postinstall` 腳本）。
-- 🛑 **標準輸出與 HARD STOP：** 輸出確定性對比表（**MVP pick**、**Fallback**、**Defer**），未獲明確批准禁止安裝、驗證執行及 `--dry-run` 探測。
+- 🛑 **標準輸出與 HARD STOP：** 輸出確定性對比表（**MVP pick**、**Fallback**、**Defer** + 可選的 runner-ups「Also worth considering」），未獲明確批准禁止安裝、驗證執行及 `--dry-run` 探測。
+- 📋 **單倉庫判定：** 為「這個倉庫安全嗎？」類請求提供專用模板（License / Activity / Bus factor / CI / Risks / Production-safe?）。
+- 🚀 **更強的觸發詞：** 描述中含顯式觸發短語，減少漏觸發。
 
 ## 📖 使用方式
 
@@ -22,6 +24,7 @@
 "找 Python 分散式任務佇列的最佳 OSS"
 "這個 GitHub 倉庫能用於生產環境嗎？<URL>"
 "比較 Celery vs RQ vs Dramatiq — MVP pick / Fallback / Defer"
+"我們應該用哪個自建替代方案來替換 SaaS 儀表板？"
 ```
 
 助手會：
@@ -82,8 +85,20 @@
 | 1 | [owner/repo](https://github.com/owner/repo) | MIT | Python 3.11+ | 最近 commit：2 天前，CI 通過 | 僅本地，無遙測 | **MVP pick** |
 | 2 | [owner/repo](https://github.com/owner/repo) | Apache-2.0 | Node 18+ | 最近 commit：1 週前，3 個未關閉的嚴重 issue | 雲端遙測 | Fallback |
 | 3 | [owner/repo](https://github.com/owner/repo) | GPL | Go 1.21 | 最近 commit：6 個月前，不活躍 | 授權條款衝突 | **Defer** |
+| — | [owner/repo](https://github.com/owner/repo) | [授權條款] | [技術棧] | [活躍度] | [風險] | Also worth considering |
 
 **建議：** "如果 [條件] 則安裝 #1，否則如果 [條件] 則安裝 #2"
+
+對於「這個倉庫安全嗎？」類請求，助手使用**單倉庫判定**模板：
+
+| 訊號 | 結論 |
+|---|---|
+| License | [SPDX + 一行說明] |
+| Activity | [最近 commit、發版頻率] |
+| Bus factor | [近 90 天內 n 位貢獻者] |
+| CI / 測試 | [workflows、覆蓋率] |
+| 關鍵風險 | [遙測、postinstall、鎖定] |
+| Production-safe? | **是 / 否 / Defer** + 一行理由 |
 
 **HARD STOP：** 未獲使用者明確批准，禁止安裝、驗證執行及 `--dry-run` 探測。
 

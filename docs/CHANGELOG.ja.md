@@ -4,6 +4,15 @@
 
 [🇬🇧 English](../CHANGELOG.md) | [🇷🇺 Русский](CHANGELOG.ru.md) | [🇺🇦 Українська](CHANGELOG.uk.md) | [🇰🇿 Қазақша](CHANGELOG.kk.md) | [🇩🇪 Deutsch](CHANGELOG.de.md) | [🇫🇷 Français](CHANGELOG.fr.md) | [🇪🇸 Español](CHANGELOG.es.md) | **[🇯🇵 日本語](CHANGELOG.ja.md)** | [🇵🇱 Polski](CHANGELOG.pl.md) | [🇹🇷 Türkçe](CHANGELOG.tr.md) | [🇨🇳 中文](CHANGELOG.zh.md) | [🇹🇼 繁體中文](CHANGELOG.zh-TW.md)
 
+## 🚀 [0.4.0] - 2026-12-09
+
+### ✨ 追加・改善
+
+- 📋 **単一リポジトリ判定テンプレート** — 「このリポジトリは安全？」というリクエストに特化した License / Activity / Bus factor / CI / Risks / Production-safe? の定型を追加; 1つのリポジトリのために3候補の表を即興で作ることはなくなった。
+- 🚀 **トリガーをより顕在化** — 説明文に明示的なトリガーフレーズ（「このリポジトリは本番で安全？」「X用のOSS 3候補を比較」「SaaS ツールの最適なセルフホスト代替」）を含め、トリガー不足を削減。
+- 🧩 **ラナーアップ（次点候補）** — 出力テンプレートで、3候補より広い視点が必要な場合に1〜2行の「Also worth considering」行（強制 Defer ではない）を許可。
+- 📖 **WHY 優先で caps は使わない** — 4〜5箇所の硬直的な caps/MUST を根拠づけに書き換え; HARD STOP は強調から本当に恩恵を受ける唯一の安全ゲートとして維持。
+
 ## 🚀 [0.3.0] - 2026-12-09
 
 ### ✨ 追加・改善

@@ -9,10 +9,12 @@
 ## ✨ What it does
 
 - ⚡ **TL;DR & Decision Framework:** fast 5-step workflow plus a clear matrix mapping user tasks to search channels and GitHub qualifiers.
-- 🎯 **Project context & Edge Cases:** checks manifests first; handles named repos (vetting-only), privacy-sensitive projects, and heavy dependencies.
+- 🎯 **Project context & Edge Cases:** checks manifests first; handles named repos (vetting-only, single-repo verdict template), privacy-sensitive projects, and heavy dependencies.
 - 🔍 **Curated awesome-lists & dynamic search:** direct links to 10 key catalogs + `awesome-<domain>` search.
 - 🧪 **Code-level vetting:** inspects manifests, tests/CI, bus factor, lock-in, and hidden traps (telemetry, `postinstall` scripts).
-- 🛑 **Standardized Output & HARD STOP:** outputs a deterministic comparison table (**MVP pick**, **Fallback**, **Defer**) and blocks installs, verification runs, and `--dry-run` probes without explicit approval.
+- 🛑 **Standardized Output & HARD STOP:** outputs a deterministic comparison table (**MVP pick**, **Fallback**, **Defer**, + optional "Also worth considering" runner-ups) and blocks installs, verification runs, and `--dry-run` probes without explicit approval.
+- 📋 **Single-repo verdict:** a dedicated template (License / Activity / Bus factor / CI / Risks / Production-safe?) for "is this repo safe?" requests.
+- 🚀 **Pushy triggering:** the description includes explicit trigger phrases ("is this repo safe for prod?", "compare 3 OSS options", "best self-hosted alternative to a SaaS tool") to avoid undertriggering.
 
 ## 📖 How to Use
 
@@ -22,13 +24,14 @@ Install the skill, then ask your agent to find or compare open-source solutions:
 "Find the best OSS for distributed task queues in Python"
 "Is this GitHub repo safe for production? <URL>"
 "Compare Celery vs RQ vs Dramatiq — MVP pick / Fallback / Defer"
+"Which self-hosted alternative to our SaaS dashboard should I use?"
 ```
 
 The agent will:
 1. Check your project manifests to avoid conflicts.
 2. Search curated awesome-lists + GitHub.
 3. Vetting: bus factor, CI, telemetry, `postinstall` traps.
-4. Output a standardized comparison table.
+4. Output a standardized comparison table (or a single-repo verdict if you named one repo).
 5. **STOP** — no install without your explicit approval.
 
 ## 🔍 Search Strategy
@@ -75,15 +78,27 @@ The agent **inspects**:
 
 ## 📊 Output Format
 
-The agent outputs a standardized comparison table:
+The agent outputs a standardized comparison table. For "compare N candidates" tasks, the table shows up to 3 primary rows (MVP / Fallback / Defer) plus 1–2 optional "Also worth considering" runner-ups when the user wants a broader view:
 
 | # | Candidate | License | Stack | Activity / CI | Risks / Privacy | Verdict |
 |---|---|---|---|---|---|---|
 | 1 | [owner/repo](https://github.com/owner/repo) | MIT | Python 3.11+ | Last commit: 2d ago, CI passing | Local-only, no telemetry | **MVP pick** |
 | 2 | [owner/repo](https://github.com/owner/repo) | Apache-2.0 | Node 18+ | Last commit: 1w ago, 3 open critical issues | Cloud telemetry | Fallback |
 | 3 | [owner/repo](https://github.com/owner/repo) | GPL | Go 1.21 | Last commit: 6mo ago, inactive | License conflict | **Defer** |
+| — | [owner/repo](https://github.com/owner/repo) | [license] | [stack] | [activity] | [risks] | Also worth considering |
 
 **Recommendation:** "Install #1 if [condition], else #2 if [condition]"
+
+For "is this one repo safe?" tasks, the agent uses a **single-repo verdict** template instead:
+
+| Signal | Finding |
+|---|---|
+| License | [SPDX + 1-line note] |
+| Activity | [last commit, release cadence] |
+| Bus factor | [n contributors in last 90d] |
+| CI / tests | [workflows, coverage] |
+| Key risks | [telemetry, postinstall, lock-in] |
+| Production-safe? | **Yes / No / Defer** + 1-line reason |
 
 **HARD STOP:** No install, verification runs, or `--dry-run` probes without explicit user approval.
 

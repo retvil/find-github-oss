@@ -4,6 +4,15 @@
 
 [🇬🇧 English](../CHANGELOG.md) | [🇷🇺 Русский](CHANGELOG.ru.md) | [🇺🇦 Українська](CHANGELOG.uk.md) | [🇰🇿 Қазақша](CHANGELOG.kk.md) | **[🇩🇪 Deutsch](CHANGELOG.de.md)** | [🇫🇷 Français](CHANGELOG.fr.md) | [🇪🇸 Español](CHANGELOG.es.md) | [🇯🇵 日本語](CHANGELOG.ja.md) | [🇵🇱 Polski](CHANGELOG.pl.md) | [🇹🇷 Türkçe](CHANGELOG.tr.md) | [🇨🇳 中文](CHANGELOG.zh.md) | [🇹🇼 繁體中文](CHANGELOG.zh-TW.md)
 
+## 🚀 [0.4.0] - 2026-12-09
+
+### ✨ Hinzugefügt & verbessert
+
+- 📋 **Single-Repo-Verdikt-Vorlage** — dedizierte Struktur (License / Activity / Bus factor / CI / Risks / Production-safe?) für „Ist dieses Repo sicher?“-Anfragen; kein Improvisieren einer 3-Kandidaten-Tabelle für ein einzelnes Repo mehr.
+- 🚀 **Dringlichere Trigger** — die Beschreibung enthält jetzt explizite Trigger-Phrasen („Ist dieses Repo prod-sicher?“, „Vergleiche 3 OSS-Optionen für X“, „Beste Self-Hosted-Alternative zu einem SaaS-Tool“), um Undertriggering zu reduzieren.
+- 🧩 **Runner-ups** — das Ausgabe-Template erlaubt 1–2 zusätzliche Zeilen mit der Markierung „Also worth considering“ (kein erzwungener Defer), wenn der Nutzer einen breiteren Blick als 3 Kandidaten möchte.
+- 📖 **WHY statt caps** — 4–5 starre caps/MUST-Stellen wurden als Begründung umformuliert; der HARD STOP bleibt das einzige Sicherheitstor, das von Hervorhebung tatsächlich profitiert.
+
 ## 🚀 [0.3.0] - 2026-12-09
 
 ### ✨ Hinzugefügt & verbessert

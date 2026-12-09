@@ -12,7 +12,9 @@
 - 🎯 **Kontekst projektu i Edge Cases:** najpierw sprawdza manifesty; obsługuje nazwane repozytoria (tylko weryfikacja), projekty wrażliwe na prywatność i ciężkie zależności.
 - 🔍 **Kuratowane listy awesome i dynamiczne wyszukiwanie:** bezpośrednie linki do 10 kluczowych katalogów + wyszukiwanie `awesome-<domain>`.
 - 🧪 **Weryfikacja kodu:** bada manifesty, testy/CI, współczynnik busa, lock-in i ukryte pułapki (telemetria, skrypty `postinstall`).
-- 🛑 **Zestandaryzowany format wyjścia i HARD STOP:** wypiera deterministyczną tabelę porównania (**MVP pick**, **Fallback**, **Defer**) i blokuje instalacje, uruchomienia weryfikacyjne i sondy `--dry-run` bez wyraźnej zgody.
+- 🛑 **Zestandaryzowany format wyjścia i HARD STOP:** wypiera deterministyczną tabelę porównania (**MVP pick**, **Fallback**, **Defer** + opcjonalni runner-ups „Also worth considering") i blokuje instalacje, uruchomienia weryfikacyjne i sondy `--dry-run` bez wyraźnej zgody.
+- 📋 **Werdykt dla pojedynczego repo:** dedykowany szablon (License / Activity / Bus factor / CI / Risks / Production-safe?) dla zapytań „czy to repo jest bezpieczne?".
+- 🚀 **Silniejsze wyzwalanie:** opis zawiera jawne frazy-wyzwalacze, by zmniejszyć niedowywoływanie.
 
 ## 📖 Jak używać
 
@@ -22,6 +24,7 @@ Zainstaluj skill, a następnie poproś agenta o znalezienie lub porównanie rozw
 "Znajdź najlepszy OSS do rozproszonych kolejek zadań w Pythonie"
 "Czy ten repozytorium GitHub jest bezpieczny w produkcji? <URL>"
 "Porównaj Celery vs RQ vs Dramatiq — MVP pick / Fallback / Defer"
+"Która alternatywa self-hosted do naszego dashboardu SaaS powinienem użyć?"
 ```
 
 Agent:
@@ -82,8 +85,20 @@ Agent wypiera zestandaryzowaną tabelę porównania:
 | 1 | [owner/repo](https://github.com/owner/repo) | MIT | Python 3.11+ | Ostatni commit: 2 dni temu, CI zielone | Tylko lokalnie, bez telemetrii | **MVP pick** |
 | 2 | [owner/repo](https://github.com/owner/repo) | Apache-2.0 | Node 18+ | Ostatni commit: 1 tydzień temu, 3 otwarte krytyczne zgłoszenia | Telemetria chmurowa | Fallback |
 | 3 | [owner/repo](https://github.com/owner/repo) | GPL | Go 1.21 | Ostatni commit: 6 mies. temu, nieaktywne | Konflikt licencji | **Defer** |
+| — | [owner/repo](https://github.com/owner/repo) | [licencja] | [stos] | [aktywność] | [ryzyka] | Also worth considering |
 
 **Rekomendacja:** „Zainstaluj #1, jeśli [warunek], w przeciwnym razie #2, jeśli [warunek]"
+
+Dla zapytań „czy to repo jest bezpieczne?", agent używa szablonu **werdyktu dla pojedynczego repo**:
+
+| Sygnał | Wniosek |
+|---|---|
+| License | [SPDX + uwaga w 1 linii] |
+| Activity | [ostatni commit, częstotliwość wydań] |
+| Bus factor | [n współtwórców w 90 dni] |
+| CI / testy | [workflow, pokrycie] |
+| Kluczowe ryzyka | [telemetria, postinstall, lock-in] |
+| Production-safe? | **Tak / Nie / Defer** + powód w 1 linii |
 
 **HARD STOP:** Żadna instalacja, uruchomienie weryfikacyjne ani sonda `--dry-run` bez wyraźnej zgody użytkownika.
 

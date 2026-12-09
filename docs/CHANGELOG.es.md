@@ -4,6 +4,15 @@
 
 [🇬🇧 English](../CHANGELOG.md) | [🇷🇺 Русский](CHANGELOG.ru.md) | [🇺🇦 Українська](CHANGELOG.uk.md) | [🇰🇿 Қазақша](CHANGELOG.kk.md) | [🇩🇪 Deutsch](CHANGELOG.de.md) | [🇫🇷 Français](CHANGELOG.fr.md) | **[🇪🇸 Español](CHANGELOG.es.md)** | [🇯🇵 日本語](CHANGELOG.ja.md) | [🇵🇱 Polski](CHANGELOG.pl.md) | [🇹🇷 Türkçe](CHANGELOG.tr.md) | [🇨🇳 中文](CHANGELOG.zh.md) | [🇹🇼 繁體中文](CHANGELOG.zh-TW.md)
 
+## 🚀 [0.4.0] - 2026-12-09
+
+### ✨ Añadido y mejorado
+
+- 📋 **Plantilla de veredicto para un solo repo** — forma dedicada (License / Activity / Bus factor / CI / Risks / Production-safe?) para las peticiones «¿es seguro este repo?»; ya no hay que improvisar una tabla de 3 candidatos para un único repo.
+- 🚀 **Disparadores más explícitos** — la descripción ahora incluye frases de disparador explícitas («¿es seguro este repo para producción?», «compara 3 opciones OSS para X», «la mejor alternativa autoalojada a una herramienta SaaS») para reducir el subdisparado.
+- 🧩 **Finalistas (runner-ups)** — la plantilla de salida permite 1–2 filas extra marcadas «Also worth considering» (no un Defer forzado) cuando el usuario quiere una visión más amplia que 3 candidatos.
+- 📖 **WHY en vez de límites** — 4–5 spots de límites/MUST rígidos reformulados como razonamiento; el HARD STOP se mantiene como la única puerta de seguridad que se beneficia del énfasis.
+
 ## 🚀 [0.3.0] - 2026-12-09
 
 ### ✨ Añadido y mejorado

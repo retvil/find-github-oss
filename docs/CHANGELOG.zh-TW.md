@@ -4,6 +4,15 @@
 
 [🇬🇧 English](../CHANGELOG.md) | [🇷🇺 Русский](CHANGELOG.ru.md) | [🇺🇦 Українська](CHANGELOG.uk.md) | [🇰🇿 Қазақша](CHANGELOG.kk.md) | [🇩🇪 Deutsch](CHANGELOG.de.md) | [🇫🇷 Français](CHANGELOG.fr.md) | [🇪🇸 Español](CHANGELOG.es.md) | [🇯🇵 日本語](CHANGELOG.ja.md) | [🇵🇱 Polski](CHANGELOG.pl.md) | [🇹🇷 Türkçe](CHANGELOG.tr.md) | [🇨🇳 中文](CHANGELOG.zh.md) | **[🇹🇼 繁體中文](CHANGELOG.zh-TW.md)**
 
+## 🚀 [0.4.0] - 2026-12-09
+
+### ✨ 新增與改進
+
+- 📋 **單倉庫判定模板** — 為「這個倉庫安全嗎？」類請求提供專用結構（License / Activity / Bus factor / CI / Risks / Production-safe?），不再需要為單一倉庫即興拼湊三候選對比表。
+- 🚀 **更強的觸發詞** — 描述中納入顯式觸發短語（「這個倉庫能上生產嗎？」「比較 3 個 OSS 選項」「SaaS 工具的最佳自建替代」），減少漏觸發。
+- 🧩 **備選候選（runner-ups）** — 輸出模板允許在使用者想要更寬視野時追加 1–2 行標註「Also worth considering」（非強制 Defer）。
+- 📖 **WHY 而非硬性上限** — 4–5 處硬性 caps/MUST 改寫為說明性依據；HARD STOP 保持為唯一受益於強調的安全閘門。
+
 ## 🚀 [0.3.0] - 2026-12-09
 
 ### ✨ 新增與改進

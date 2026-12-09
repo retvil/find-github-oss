@@ -4,6 +4,15 @@
 
 [🇬🇧 English](../CHANGELOG.md) | [🇷🇺 Русский](CHANGELOG.ru.md) | [🇺🇦 Українська](CHANGELOG.uk.md) | [🇰🇿 Қазақша](CHANGELOG.kk.md) | [🇩🇪 Deutsch](CHANGELOG.de.md) | [🇫🇷 Français](CHANGELOG.fr.md) | [🇪🇸 Español](CHANGELOG.es.md) | [🇯🇵 日本語](CHANGELOG.ja.md) | **[🇵🇱 Polski](CHANGELOG.pl.md)** | [🇹🇷 Türkçe](CHANGELOG.tr.md) | [🇨🇳 中文](CHANGELOG.zh.md) | [🇹🇼 繁體中文](CHANGELOG.zh-TW.md)
 
+## 🚀 [0.4.0] - 2026-12-09
+
+### ✨ Dodano i ulepszono
+
+- 📋 **Szablon werdyktu dla pojedynczego repo** — dedykowany kształt (License / Activity / Bus factor / CI / Risks / Production-safe?) dla zapytań „czy to repo jest bezpieczne?”; koniec improwizowania tabeli 3-kandydatowej dla jednego repo.
+- 🚀 **Silniejsze wyzwalanie** — opis zawiera teraz jawne frazy-wyzwalacze („czy to repo jest bezpieczne w produkcji?”, „porównaj 3 opcje OSS dla X”, „najlepsza alternatywa self-hosted dla narzędzia SaaS”), co zmniejsza niedowywoływanie.
+- 🧩 **Runner-ups (następni kandydaci)** — szablon wyjścia pozwala dodać 1–2 dodatkowe wiersze oznaczone „Also worth considering” (nie wymuszony Defer), gdy użytkownik chce szerszego ujęcia niż 3 kandydaci.
+- 📖 **WHY zamiast limitów** — 4–5 sztywnych miejsc caps/MUST sformułowanych jako uzasadnienie; HARD STOP pozostaje jedyną bramką bezpieczeństwa, która realnie korzysta z podkreślenia.
+
 ## 🚀 [0.3.0] - 2026-12-09
 
 ### ✨ Dodano i ulepszono

@@ -4,6 +4,15 @@
 
 [🇬🇧 English](../CHANGELOG.md) | [🇷🇺 Русский](CHANGELOG.ru.md) | [🇺🇦 Українська](CHANGELOG.uk.md) | [🇰🇿 Қазақша](CHANGELOG.kk.md) | [🇩🇪 Deutsch](CHANGELOG.de.md) | **[🇫🇷 Français](CHANGELOG.fr.md)** | [🇪🇸 Español](CHANGELOG.es.md) | [🇯🇵 日本語](CHANGELOG.ja.md) | [🇵🇱 Polski](CHANGELOG.pl.md) | [🇹🇷 Türkçe](CHANGELOG.tr.md) | [🇨🇳 中文](CHANGELOG.zh.md) | [🇹🇼 繁體中文](CHANGELOG.zh-TW.md)
 
+## 🚀 [0.4.0] - 2026-12-09
+
+### ✨ Ajouté & amélioré
+
+- 📋 **Modèle de verdict mono-dépôt** — forme dédiée (License / Activity / Bus factor / CI / Risks / Production-safe?) pour les demandes « ce dépôt est-il sûr ? » ; plus besoin d'improviser une table à 3 candidats pour un seul dépôt.
+- 🚀 **Déclenchement plus explicite** — la description porte désormais des phrases de déclenchement explicites (« ce dépôt est-il sûr pour la prod ? », « compare 3 options OSS pour X », « meilleure alternative auto-hébergée à un outil SaaS ») pour réduire le sous-déclenchement.
+- 🧩 **Runner-ups (finalistes)** — le modèle de sortie autorise 1 à 2 lignes supplémentaires marquées « Also worth considering » (pas un Defer forcé) quand l'utilisateur veut une vision plus large que 3 candidats.
+- 📖 **WHY plutôt que des plafonds** — 4 à 5 spots caps/MUST rigides reformulés en raisonnement ; le HARD STOP reste la seule porte de sécurité qui bénéficie d'une mise en avant accentuée.
+
 ## 🚀 [0.3.0] - 2026-12-09
 
 ### ✨ Ajouté & amélioré
