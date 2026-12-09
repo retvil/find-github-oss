@@ -4,6 +4,14 @@
 
 [🇬🇧 English](../CHANGELOG.md) | **[🇷🇺 Русский](CHANGELOG.ru.md)** | [🇺🇦 Українська](CHANGELOG.uk.md) | [🇰🇿 Қазақша](CHANGELOG.kk.md) | [🇩🇪 Deutsch](CHANGELOG.de.md) | [🇫🇷 Français](CHANGELOG.fr.md) | [🇪🇸 Español](CHANGELOG.es.md) | [🇯🇵 日本語](CHANGELOG.ja.md) | [🇵🇱 Polski](CHANGELOG.pl.md) | [🇹🇷 Türkçe](CHANGELOG.tr.md) | [🇨🇳 中文](CHANGELOG.zh.md) | [🇹🇼 繁體中文](CHANGELOG.zh-TW.md)
 
+## 🚀 [0.3.0] - 2026-12-09
+
+### ✨ Добавлено и улучшено
+
+- 🎯 **Согласованность SKILL ↔ docs:** вердикт «6+ мес. без активности = Defer (не отклонение)» унифицирован в SKILL.md и всех 12 README, с 90-дневным окном активности.
+- 🔍 **Нишевый поиск уточнён:** `awesome-<domain>` разъяснено как паттерн имени репо на GitHub с конкретным примером поиска.
+- 🛡️ **Примечание о auto-approve:** HARD STOP теперь указано как рекомендуемое (advisory-only) в клиентах с авто-одобрением; принудительное исполнение — зона слоя разрешений инструментов клиента.
+
 ## 🚀 [0.2.0] - 2026-12-09
 
 ### ✨ Добавлено и улучшено

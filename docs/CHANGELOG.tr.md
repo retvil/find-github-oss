@@ -4,6 +4,14 @@
 
 [🇬🇧 English](../CHANGELOG.md) | [🇷🇺 Русский](CHANGELOG.ru.md) | [🇺🇦 Українська](CHANGELOG.uk.md) | [🇰🇿 Қазақша](CHANGELOG.kk.md) | [🇩🇪 Deutsch](CHANGELOG.de.md) | [🇫🇷 Français](CHANGELOG.fr.md) | [🇪🇸 Español](CHANGELOG.es.md) | [🇯🇵 日本語](CHANGELOG.ja.md) | [🇵🇱 Polski](CHANGELOG.pl.md) | **[🇹🇷 Türkçe](CHANGELOG.tr.md)** | [🇨🇳 中文](CHANGELOG.zh.md) | [🇹🇼 繁體中文](CHANGELOG.zh-TW.md)
 
+## 🚀 [0.3.0] - 2026-12-09
+
+### ✨ Eklendi ve iyileştirildi
+
+- 🎯 **SKILL ↔ docs tutarlılığı:** «6+ ay pasif = Defer (reddetme değil)» kararı SKILL.md ve 12 README'de birleştirildi, 90 günlük aktivite penceresi eklendi.
+- 🔍 **Niş arama netleştirildi:** `awesome-<domain>`, somut bir arama örneğiyle birlikte GitHub depo adı deseni olarak açıklandı.
+- 🛡️ **Auto-approve uyarısı:** HARD STOP, auto-approve istemcilerde yalnızca bilgilendirme niteliğindedir; yürürlüklük istemcinin araç izin katmanına aittir.
+
 ## 🚀 [0.2.0] - 2026-12-09
 
 ### ✨ Eklendi ve iyileştirildi

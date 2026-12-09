@@ -51,7 +51,7 @@
 - 函式庫：`<task> language:<lang> stars:>100`
 - MCP 伺服器：`<tool> topic:mcp-server`
 - 架構參考：`<domain> stars:>200`
-- 利基領域：`awesome-<domain>` 或 `topic:awesome <domain>`
+- 利基領域：`awesome-<domain>` 是 **GitHub 倉庫名樣式**（不是 CLI 命令），例如 `awesome-mcp-server` → https://github.com/search?q=awesome-mcp-server&type=repositories。或 `topic:awesome <domain>`
 
 ## 🛡️ 篩選標準
 
@@ -71,6 +71,8 @@
 - ✅ 最近 30 天的 commit 紀錄（活躍度）
 - ✅ 未關閉 issue（嚴重 bug、功能請求）
 
+**活躍視窗（90 天）：** <30 天 = 活躍 · 30–90 天 = 存疑（選擇前需查核） · 6+ 個月 = **Defer**（非拒絕）
+
 ## 📊 輸出格式
 
 助手輸出標準化對比表：
@@ -84,6 +86,8 @@
 **建議：** "如果 [條件] 則安裝 #1，否則如果 [條件] 則安裝 #2"
 
 **HARD STOP：** 未獲使用者明確批准，禁止安裝、驗證執行及 `--dry-run` 探測。
+
+> **注：** 如果您的代理用戶端處於自動批准（auto-approve）模式，HARD STOP 僅具參考作用 — 強制執行由用戶端的工具權限層（ask/deny）負責。
 
 ## ❓ FAQ
 

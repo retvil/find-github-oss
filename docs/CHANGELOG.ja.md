@@ -4,6 +4,14 @@
 
 [🇬🇧 English](../CHANGELOG.md) | [🇷🇺 Русский](CHANGELOG.ru.md) | [🇺🇦 Українська](CHANGELOG.uk.md) | [🇰🇿 Қазақша](CHANGELOG.kk.md) | [🇩🇪 Deutsch](CHANGELOG.de.md) | [🇫🇷 Français](CHANGELOG.fr.md) | [🇪🇸 Español](CHANGELOG.es.md) | **[🇯🇵 日本語](CHANGELOG.ja.md)** | [🇵🇱 Polski](CHANGELOG.pl.md) | [🇹🇷 Türkçe](CHANGELOG.tr.md) | [🇨🇳 中文](CHANGELOG.zh.md) | [🇹🇼 繁體中文](CHANGELOG.zh-TW.md)
 
+## 🚀 [0.3.0] - 2026-12-09
+
+### ✨ 追加・改善
+
+- 🎯 **SKILL ↔ docs の整合性:** 「6ヶ月以上非活動 = Defer（却下ではない）」の結論を SKILL.md と全12 README で統一し、90日間の活動ウィンドウを導入。
+- 🔍 **ニッチ検索の明確化:** `awesome-<domain>` が GitHub リポジトリ名パターンであることを、具体的な検索例とともに説明。
+- 🛡️ **Auto-approve への注記:** HARD STOP は auto-approve クライアントでは助言のみ（advisory-only）として明記。強制力はクライアントのツール権限レイヤーが担う。
+
 ## 🚀 [0.2.0] - 2026-12-09
 
 ### ✨ 追加・改善

@@ -51,7 +51,7 @@ Das Skill nutzt einen zweistufigen Ansatz:
 - Bibliotheken: `<task> language:<lang> stars:>100`
 - MCP-Server: `<tool> topic:mcp-server`
 - Architektur-Referenzen: `<domain> stars:>200`
-- Nischenbereiche: `awesome-<domain>` oder `topic:awesome <domain>`
+- Nischenbereiche: `awesome-<domain>` — ein **Repo-Namen-Muster auf GitHub** (keine CLI-Befehle), z. B. `awesome-mcp-server` → https://github.com/search?q=awesome-mcp-server&type=repositories. Oder `topic:awesome <domain>`
 
 ## 🛡️ Prüfkriterien
 
@@ -71,6 +71,8 @@ Der Agent **untersucht**:
 - ✅ Letzte 30 Tage Commits (Aktivität)
 - ✅ Offene Issues (kritische Bugs, Feature-Anfragen)
 
+**Aktivitätsgrenzen (90 Tage):** <30 Tage = aktiv · 30–90 Tage = verdächtig (vor Auswahl prüfen) · 6+ Monate = **Defer** (nicht Ablehnung)
+
 ## 📊 Ausgabeformat
 
 Der Agent gibt eine standardisierte Vergleichstabelle aus:
@@ -84,6 +86,8 @@ Der Agent gibt eine standardisierte Vergleichstabelle aus:
 **Empfehlung:** „Installiere #1, wenn [Bedingung], sonst #2, wenn [Bedingung]"
 
 **HARD STOP:** Keine Installation, keine Prüfung und keine `--dry-run`-Probes ohne ausdrückliche Freigabe.
+
+> **Hinweis:** Wenn Ihr Agent-Client im Auto-Approve-Modus läuft, ist der HARD STOP nur empfehlend — die Durchsetzung liegt in der Tool-Freigabe-Ebene des Clients (ask/deny).
 
 ## ❓ FAQ
 

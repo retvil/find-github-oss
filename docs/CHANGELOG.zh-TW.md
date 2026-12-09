@@ -4,6 +4,14 @@
 
 [🇬🇧 English](../CHANGELOG.md) | [🇷🇺 Русский](CHANGELOG.ru.md) | [🇺🇦 Українська](CHANGELOG.uk.md) | [🇰🇿 Қазақша](CHANGELOG.kk.md) | [🇩🇪 Deutsch](CHANGELOG.de.md) | [🇫🇷 Français](CHANGELOG.fr.md) | [🇪🇸 Español](CHANGELOG.es.md) | [🇯🇵 日本語](CHANGELOG.ja.md) | [🇵🇱 Polski](CHANGELOG.pl.md) | [🇹🇷 Türkçe](CHANGELOG.tr.md) | [🇨🇳 中文](CHANGELOG.zh.md) | **[🇹🇼 繁體中文](CHANGELOG.zh-TW.md)**
 
+## 🚀 [0.3.0] - 2026-12-09
+
+### ✨ 新增與改進
+
+- 🎯 **SKILL ↔ docs 一致性:** 在 SKILL.md 與全部 12 個 README 中統一「6 個月以上不活躍 = Defer（非拒絕）」結論，並引入 90 天活躍視窗。
+- 🔍 **利基搜尋澄清:** 說明 `awesome-<domain>` 是 GitHub 倉庫名樣式，並給出具體搜尋範例。
+- 🛡️ **自動批准說明:** 在自動批准（auto-approve）用戶端中，HARD STOP 僅具參考作用；強制執行由用戶端的工具權限層負責。
+
 ## 🚀 [0.2.0] - 2026-12-09
 
 ### ✨ 新增與改進

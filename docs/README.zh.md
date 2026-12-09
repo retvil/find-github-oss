@@ -51,7 +51,7 @@
 - 库：`<task> language:<lang> stars:>100`
 - MCP 服务器：`<tool> topic:mcp-server`
 - 架构参考：`<domain> stars:>200`
-- 利基领域：`awesome-<domain>` 或 `topic:awesome <domain>`
+- 利基领域：`awesome-<domain>` 是 **GitHub 仓库名模式**（不是 CLI 命令），例如 `awesome-mcp-server` → https://github.com/search?q=awesome-mcp-server&type=repositories。或 `topic:awesome <domain>`
 
 ## 🛡️ 筛选标准
 
@@ -71,6 +71,8 @@
 - ✅ 最近 30 天提交记录（活跃度）
 - ✅ 未关闭 issue（严重 bug、功能请求）
 
+**活跃窗口（90 天）：** <30 天 = 活跃 · 30–90 天 = 存疑（选择前需核实） · 6+ 个月 = **Defer**（非拒绝）
+
 ## 📊 输出格式
 
 助手输出标准化对比表：
@@ -84,6 +86,8 @@
 **建议：** "如果 [条件] 则安装 #1，否则如果 [条件] 则安装 #2"
 
 **HARD STOP：** 未获用户明确批准，禁止安装、验证运行及 `--dry-run` 探测。
+
+> **注：** 如果您的代理客户端处于自动批准（auto-approve）模式，HARD STOP 仅起提示作用 — 强制执行由客户端的工具权限层（ask/deny）负责。
 
 ## ❓ FAQ
 

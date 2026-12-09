@@ -4,6 +4,14 @@
 
 [🇬🇧 English](../CHANGELOG.md) | [🇷🇺 Русский](CHANGELOG.ru.md) | [🇺🇦 Українська](CHANGELOG.uk.md) | **[🇰🇿 Қазақша](CHANGELOG.kk.md)** | [🇩🇪 Deutsch](CHANGELOG.de.md) | [🇫🇷 Français](CHANGELOG.fr.md) | [🇪🇸 Español](CHANGELOG.es.md) | [🇯🇵 日本語](CHANGELOG.ja.md) | [🇵🇱 Polski](CHANGELOG.pl.md) | [🇹🇷 Türkçe](CHANGELOG.tr.md) | [🇨🇳 中文](CHANGELOG.zh.md) | [🇹🇼 繁體中文](CHANGELOG.zh-TW.md)
 
+## 🚀 [0.3.0] - 2026-12-09
+
+### ✨ Қосылды және жақсартылды
+
+- 🎯 **SKILL ↔ docs сәйкестілігі:** «6+ ай белсенді емес = Defer (тартастыру емес)» шешімі SKILL.md мен 12 README-ның бәрінде бірыңғайландырылды, 90 күндік белсенділік терезесі қосылды.
+- 🔍 **Нишедік іздеу нақтыланды:** `awesome-<domain>` GitHub репо атауының паттерні ретінде нақты іздеу мысалымен түсіндірілді.
+- 🛡️ **Auto-approve ескертпесі:** HARD STOP auto-approve клиенттерде кеңес беру (advisory-only) болып көрсетілді; орындалдыруды клиенттің құрал рұқсаттары қабаты жауаптайды.
+
 ## 🚀 [0.2.0] - 2026-12-09
 
 ### ✨ Қосылды және жақсартылды

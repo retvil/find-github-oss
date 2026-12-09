@@ -51,7 +51,7 @@ El skill usa un enfoque de dos niveles:
 - Librerías: `<task> language:<lang> stars:>100`
 - Servidores MCP: `<tool> topic:mcp-server`
 - Referencias de arquitectura: `<domain> stars:>200`
-- Dominios de nicho: `awesome-<domain>` o `topic:awesome <domain>`
+- Dominios de nicho: `awesome-<domain>` — un **patrón de nombre de repositorio de GitHub** (no un comando CLI), p. ej. `awesome-mcp-server` → https://github.com/search?q=awesome-mcp-server&type=repositories. O `topic:awesome <domain>`
 
 ## 🛡️ Criterios de verificación
 
@@ -71,6 +71,8 @@ El agente **inspecciona**:
 - ✅ Commits de los últimos 30 días (actividad)
 - ✅ Issues abiertos (bugs críticos, solicitudes de funciones)
 
+**Ventana de actividad (90 días):** <30 días = activo · 30–90 días = dudoso (verificar antes de elegir) · 6+ meses = **Defer** (no rechazo)
+
 ## 📊 Formato de salida
 
 El agente emite una tabla de comparación estandarizada:
@@ -84,6 +86,8 @@ El agente emite una tabla de comparación estandarizada:
 **Recomendación:** «Instala #1 si [condición], si no #2 si [condición]»
 
 **HARD STOP:** No se permite ninguna instalación, ejecución de verificación ni sonda `--dry-run` sin aprobación explícita del usuario.
+
+> **Nota:** si su cliente de agente funciona en modo de autoaprobación, el HARD STOP es solo orientativo — la ejecución corresponde a la capa de permisos de herramientas del cliente (ask/deny).
 
 ## ❓ FAQ
 

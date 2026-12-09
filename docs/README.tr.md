@@ -51,7 +51,7 @@ Skill iki kademeli bir yaklaşım kullanır:
 - Kütüphaneler: `<task> language:<lang> stars:>100`
 - MCP sunucuları: `<tool> topic:mcp-server`
 - Mimari referanslar: `<domain> stars:>200`
-- Niş alanlar: `awesome-<domain>` veya `topic:awesome <domain>`
+- Niş alanlar: `awesome-<domain>` — GitHub **depo adının bir deseni**dir (bir CLI komutu değildir); ör. `awesome-mcp-server` → https://github.com/search?q=awesome-mcp-server&type=repositories. Ya da `topic:awesome <domain>`
 
 ## 🛡️ Doğrulama ölçütleri
 
@@ -71,6 +71,8 @@ Ajan şunları **denetler**:
 - ✅ Son 30 günün commit'leri (aktivite)
 - ✅ Açık sorunlar (kritik hatalar, özellik istekleri)
 
+**Aktivite penceresi (90 gün):** <30 gün = aktif · 30–90 gün = şüpheli (seçmeden önce doğrulayın) · 6+ ay = **Defer** (reddetme değil)
+
 ## 📊 Çıktı biçimi
 
 Ajan standartlaştırılmış bir karşılaştırma tablosu üretir:
@@ -84,6 +86,8 @@ Ajan standartlaştırılmış bir karşılaştırma tablosu üretir:
 **Öneri:** "[Koşul] ise #1'i kur, yoksa [koşul] ise #2'yi kur"
 
 **HARD STOP:** Kullanıcıdan açık onay almadan kurulum, doğrulama çalıştırması veya `--dry-run` taraması yapılmaz.
+
+> **Not:** Ajan istemciniz otomatik onay (auto-approve) modunda çalışıyorsa, HARD STOP yalnızca bilgilendirme niteliğindedir — yürürlüklük istemcinin araç izin katmanına (ask/deny) aittir.
 
 ## ❓ SSS
 

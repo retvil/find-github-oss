@@ -4,6 +4,14 @@
 
 [🇬🇧 English](../CHANGELOG.md) | [🇷🇺 Русский](CHANGELOG.ru.md) | [🇺🇦 Українська](CHANGELOG.uk.md) | [🇰🇿 Қазақша](CHANGELOG.kk.md) | **[🇩🇪 Deutsch](CHANGELOG.de.md)** | [🇫🇷 Français](CHANGELOG.fr.md) | [🇪🇸 Español](CHANGELOG.es.md) | [🇯🇵 日本語](CHANGELOG.ja.md) | [🇵🇱 Polski](CHANGELOG.pl.md) | [🇹🇷 Türkçe](CHANGELOG.tr.md) | [🇨🇳 中文](CHANGELOG.zh.md) | [🇹🇼 繁體中文](CHANGELOG.zh-TW.md)
 
+## 🚀 [0.3.0] - 2026-12-09
+
+### ✨ Hinzugefügt & verbessert
+
+- 🎯 **SKILL ↔ docs Konsistenz:** Das Urteil „6+ Monate inaktiv = Defer (keine Ablehnung)“ wurde in SKILL.md und allen 12 READMEs vereinheitlicht, mit einem 90-Tage-Aktivitätsfenster.
+- 🔍 **Nischensuche klargestellt:** `awesome-<domain>` wurde als GitHub-Repo-Namen-Muster mit einem konkreten Suchbeispiel erklärt.
+- 🛡️ **Auto-Approve-Hinweis:** HARD STOP wird in Auto-Approve-Clients als empfehlenswert (advisory-only) deklariert; die Durchsetzung liegt in der Tool-Freigabe-Ebene des Clients.
+
 ## 🚀 [0.2.0] - 2026-12-09
 
 ### ✨ Hinzugefügt & verbessert

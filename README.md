@@ -51,7 +51,7 @@ The skill uses a two-tier approach:
 - Libraries: `<task> language:<lang> stars:>100`
 - MCP servers: `<tool> topic:mcp-server`
 - Architecture references: `<domain> stars:>200`
-- Niche domains: `awesome-<domain>` or `topic:awesome <domain>`
+- Niche domains: `awesome-<domain>` — a GitHub **repo-name pattern** (not a CLI command); e.g., `awesome-mcp-server` → https://github.com/search?q=awesome-mcp-server&type=repositories. Or `topic:awesome <domain>`
 
 ## 🛡️ Vetting Criteria
 
@@ -71,6 +71,8 @@ The agent **inspects**:
 - ✅ Last 30 days of commits (activity)
 - ✅ Open issues (critical bugs, feature requests)
 
+**Activity window (90 days):** <30d = active · 30–90d = suspect (verify before picking) · 6+ months = **Defer** (not reject)
+
 ## 📊 Output Format
 
 The agent outputs a standardized comparison table:
@@ -84,6 +86,8 @@ The agent outputs a standardized comparison table:
 **Recommendation:** "Install #1 if [condition], else #2 if [condition]"
 
 **HARD STOP:** No install, verification runs, or `--dry-run` probes without explicit user approval.
+
+> **Note:** If your agent client runs in auto-approve mode, HARD STOP is advisory-only — enforcement belongs to the client's tool-permission layer (ask/deny).
 
 ## ❓ FAQ
 

@@ -42,7 +42,7 @@ If the user already named a specific GitHub repo, skip Step 2 (search) and go di
   - CLI tools: https://github.com/agarrharr/awesome-cli-apps
   - Self-hosted / Docker: https://github.com/awesome-selfhosted/awesome-selfhosted
   - Security: https://github.com/sbilly/awesome-security
-- If the task is in a niche domain not covered above, run 1 targeted awesome-list search (`awesome-<domain>` or `topic:awesome <domain>`) before searching individual repos.
+- If the task is in a niche domain not covered above, run 1 targeted awesome-list search before searching individual repos. `awesome-<domain>` is a **GitHub repo-name pattern**, not a CLI command: search for a repo named `awesome-<domain>` (e.g. `awesome-mcp-server` → https://github.com/search?q=awesome-mcp-server&type=repositories), or use the qualifier `topic:awesome <domain>`.
 - Run focused GitHub searches by keywords and qualifiers:
   - Libraries/CLI: `<task> language:<lang>`
   - MCP servers: `<tool> topic:mcp-server`
@@ -63,7 +63,7 @@ If the user already named a specific GitHub repo, skip Step 2 (search) and go di
 ### 3. Strict Filtering (Do Not Trust Star Counts Blindly)
 Reject noise and inspect real code:
 - **Skip** archived repositories, unmaintained projects, and empty wrappers.
-- **Check activity & bus factor:** recent meaningful commits/releases, open critical issues, presence of tests/CI, and whether maintenance depends on a single inactive author.
+- **Check activity & bus factor:** recent meaningful commits/releases, open critical issues, presence of tests/CI, and whether maintenance depends on a single inactive author. Use a **90-day window**: <30 days = active, 30–90 days = suspect (verify release cadence), **6+ months = Defer** (mark, do not reject outright — some projects ship via tags/packages instead of frequent commits).
 - **Inspect manifests and code:** read `pyproject.toml`, `package.json`, `Cargo.toml`, `Dockerfile`, and `LICENSE` — not just `README.md`.
 - **Check hidden traps & lock-in:** OS-incompatible extras, mandatory cloud telemetry, heavy transitive dependencies, suspicious `postinstall`/build scripts, and how hard it is to replace later.
 
@@ -102,6 +102,8 @@ Do **not** run any of the following without explicit user approval for a specifi
 - Ask user "Install?"
 
 **Confirmation Protocol**: "Explicit confirmation" = user writes a specific approval word (YES/PROCEED/INSTALL) for a specific command. "Go ahead" does NOT cover commands not named.
+
+**Auto-approve caveat**: If your agent client runs in auto-approve mode, this HARD STOP is **advisory only** — the agent will not pause for confirmation. You are responsible for manually verifying that no forbidden command was executed. The real enforcement boundary is the client's tool-permission layer (ask/deny), not this skill.
 
 ## When Nothing Fits
 If no maintained, license-compatible OSS meets the constraints:

@@ -51,7 +51,7 @@
 - ライブラリ: `<task> language:<lang> stars:>100`
 - MCP サーバー: `<tool> topic:mcp-server`
 - アーキテクチャ参照: `<domain> stars:>200`
-- ニッチドメイン: `awesome-<domain>` または `topic:awesome <domain>`
+- ニッチドメイン: `awesome-<domain>` は **GitHubのリポジトリ名パターン**（CLIコマンドではありません）。例: `awesome-mcp-server` → https://github.com/search?q=awesome-mcp-server&type=repositories。または `topic:awesome <domain>`
 
 ## 🛡️ 検証基準
 
@@ -71,6 +71,8 @@
 - ✅ 直近30日間のコミット（活動状況）
 - ✅ 未解決 issue（重大なバグ、機能要望）
 
+**活動ウィンドウ（90日）:** 30日未満 = アクティブ · 30–90日 = 怪しい（選択前に確認） · 6ヶ月以上 = **Defer**（拒否ではない）
+
 ## 📊 出力形式
 
 エージェントは標準化された比較表を出力します:
@@ -84,6 +86,8 @@
 **推奨:** 「[条件] の場合は #1 をインストール、そうでなければ [条件] の場合は #2」
 
 **HARD STOP:** ユーザーの明示的な承認なしに、インストール・検証実行・`--dry-run` プローブは行いません。
+
+> **注:** エージェントクライアントが自動承認（auto-approve）モードで動作している場合、HARD STOP は助言のみであり、強制力はクライアント側のツール権限レイヤー（ask/deny）に属します。
 
 ## ❓ FAQ
 
