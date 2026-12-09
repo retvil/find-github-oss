@@ -1,33 +1,27 @@
-# 🔍 find-github-oss
+# 🔎 find-github-oss
 
-[![Release](https://img.shields.io/github/v/release/retvil/find-github-oss?sort=date)](https://github.com/retvil/find-github-oss/releases) [![License MIT](https://img.shields.io/badge/license-MIT-green)](../LICENSE) [![Agent Skill](https://img.shields.io/badge/agent--skill-SKILL.md-blue)](../skills/find-github-oss/SKILL.md)
+[![Release](https://img.shields.io/github/v/release/retvil/find-github-oss?sort=date)](https://github.com/retvil/find-github-oss/releases) [![License MIT](https://img.shields.io/badge/license-MIT-green)](../LICENSE) [![Skill](https://img.shields.io/badge/skill-find--github--oss-blue)](../skills/find-github-oss/SKILL.md) [![Clients](https://img.shields.io/badge/clients-Claude%20Code%20%7C%20OpenCode%20%7C%20Cline-purple)](../README.md)
 
-**面向 AI 编程助手的技能：基于真实代码检索、过滤并对比 GitHub 开源项目。**
+**Agent skill for searching, vetting, and comparing open-source GitHub repositories (libraries, CLI tools, MCP servers, and architecture references) without blindly trusting star counts.**
 
-[🇬🇧 English](../README.md) | [🇷🇺 Русский](README.ru.md) | [🇺🇦 Українська](README.uk.md) | [🇰🇿 Қазақша](README.kk.md) | [🇩🇪 Deutsch](README.de.md) | [🇫🇷 Français](README.fr.md) | [🇪🇸 Español](README.es.md) | [🇯🇵 日本語](README.ja.md) | [🇵🇱 Polski](README.pl.md) | [🇹🇷 Türkçe](README.tr.md) | [🇨🇳 中文](README.zh.md) | [🇹🇼 繁體中文](README.zh-TW.md)
+[🇬🇧 English](../README.md) | [🇷🇺 Русский](README.ru.md) | [🇺🇦 Українська](README.uk.md) | [🇰🇿 Қазақша](README.kk.md) | [🇩🇪 Deutsch](README.de.md) | [🇫🇷 Français](README.fr.md) | [🇪🇸 Español](README.es.md) | [🇯🇵 日本語](README.ja.md) | [🇵🇱 Polski](README.pl.md) | [🇹🇷 Türkçe](README.tr.md) | **[🇨🇳 中文](README.zh.md)** | [🇹🇼 繁體中文](README.zh-TW.md)
 
-## ✨ 为什么使用它？
+## ✨ What it does
 
-- 🧹 **过滤噪音：** 自动剔除已归档、空壳封装和长期未维护的仓库。
-- 🔬 **检查真实代码：** 查看 `pyproject.toml`、`package.json`、`Dockerfile` 与近期提交记录。
-- ⚖️ **清晰对比：** 最多给出 3 个已验证方案（**MVP 首选**、**备选**、**暂缓**）。
-- 🛡️ **默认安全：** 未经明确同意绝不执行任何安装。
+- 🎯 **Clear triggers:** activates when searching libraries, CLI tools, MCP servers, or OSS references.
+- 🔍 **Targeted search:** uses curated catalogs (`awesome-mcp-servers`, `public-apis`, `build-your-own-x`) and GitHub qualifiers.
+- 🧪 **Code-level vetting:** inspects manifests (`pyproject.toml`, `package.json`, `LICENSE`) and hidden traps (telemetry, OS-incompatible extras).
+- ⚖️ **Structured verdict:** compares up to 3 candidates with **MVP pick**, **Fallback**, and **What to defer**, then **STOPS** before installing anything.
 
-## 📦 本地安装（不加 `-g`）
+## 🚀 Install
+
+Local to your project (recommended):
 
 ```bash
 npx skills add retvil/find-github-oss --skill find-github-oss
 ```
 
-## ⚙️ 工作流程
-
-1. 🎯 **Constraints** (`stack`, `OS`, `MIT/Apache-2.0` vs `GPL`, local vs cloud)
-2. 🔎 **Targeted search** (`awesome-mcp-servers`, `public-apis`, `build-your-own-x`, GitHub)
-3. 🧪 **Strict filtering** (`pyproject.toml`, `package.json`, `Dockerfile`, commits)
-4. 📊 **Compare up to 3 candidates** (MVP pick, fallback, defer)
-5. 🛑 **STOP** — wait for explicit user approval
-
-## 💖 作者与支持
+## 💖 Author & support
 
 **Alex "Nod33Eset" Myasoedov** · [GitHub](https://github.com/retvil) · [sdinc.dev](https://sdinc.dev)
 
@@ -39,6 +33,6 @@ npx skills add retvil/find-github-oss --skill find-github-oss
 - 💵 USDT (ERC20): `0x25CAED3776Ef5b18E03392bC5b254Bbd78E8180C`
 - 💵 USDT (SOL): `3qgN5z291CEcj2FUi2Zza5DioxKgNw72kC7P52pCcTrG`
 
-## 📄 许可证
+## 📄 License
 
 MIT
