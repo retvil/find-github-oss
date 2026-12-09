@@ -13,7 +13,21 @@
 - 🧩 Edge Cases ve standart tablo eklendi.
 
 ## [0.1.5] - 2026-12-09
-- 🌍 Full 12-language README and CHANGELOG translations.
+- 🌍 README ve CHANGELOG'ün 12 dile tam çevirisi.
+- 📚 Genişletilmiş awesome-listesi kataloğu + dinamik `awesome-<domain>` araması (v0.1.4).
+- 🧩 Proje manifesti kontrolü, bus-factor & kilitlenme değerlendirmesi (v0.1.3).
+
+## [0.1.4] - 2026-12-09
+- 📚 Genişletilmiş awesome-listesi kataloğu + dinamik `awesome-<domain>` araması.
+
+## [0.1.3] - 2026-12-09
+- 🧩 Proje manifesti kontrolü, bus-factor & kilitlenme değerlendirmesi, tabloda örnek satır.
+
+## [0.1.2] - 2026-12-09
+- 🔗 Doğrudan kataloğ URL'leri, tests/CI ve `postinstall` kontrolleri, karşılaştırma tablosu.
+
+## [0.1.1] - 2026-12-09
+- 🎯 `When to Use This Skill`, arama niteliklendirmeleri, `When Nothing Fits`.
 
 ## [0.1.0] - 2026-12-09
-- 🎉 Initial release of `find-github-oss`.
+- 🎉 `find-github-oss` ilk sürümü.

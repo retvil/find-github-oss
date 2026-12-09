@@ -13,7 +13,21 @@
 - 🧩 新增边界情况与标准化对比表。
 
 ## [0.1.5] - 2026-12-09
-- 🌍 Full 12-language README and CHANGELOG translations.
+- 🌍 完整的 12 语言 README 和 CHANGELOG 翻译。
+- 📚 扩展的 awesome 列表目录 + 动态 `awesome-<domain>` 搜索（v0.1.4）。
+- 🧩 项目清单检查、bus-factor 与锁定评估（v0.1.3）。
+
+## [0.1.4] - 2026-12-09
+- 📚 扩展的 awesome 列表目录 + 动态 `awesome-<domain>` 搜索。
+
+## [0.1.3] - 2026-12-09
+- 🧩 项目清单检查、bus-factor 与锁定评估、表格示例行。
+
+## [0.1.2] - 2026-12-09
+- 🔗 目录直接链接，tests/CI 与 `postinstall` 检查，对比表。
+
+## [0.1.1] - 2026-12-09
+- 🎯 `When to Use This Skill`，搜索限定词，`When Nothing Fits`。
 
 ## [0.1.0] - 2026-12-09
-- 🎉 Initial release of `find-github-oss`.
+- 🎉 `find-github-oss` 首个版本。

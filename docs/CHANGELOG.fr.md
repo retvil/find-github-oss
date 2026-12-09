@@ -13,7 +13,21 @@
 - 🧩 Ajout des Edge Cases et du tableau standardisé.
 
 ## [0.1.5] - 2026-12-09
-- 🌍 Full 12-language README and CHANGELOG translations.
+- 🌍 Traduction complète du README et du CHANGELOG en 12 langues.
+- 📚 Catalogue de listes awesome étendu + recherche dynamique `awesome-<domain>` (v0.1.4).
+- 🧩 Vérification du manifeste de projet, évaluation bus-factor & verrouillage (v0.1.3).
+
+## [0.1.4] - 2026-12-09
+- 📚 Catalogue de listes awesome étendu + recherche dynamique `awesome-<domain>`.
+
+## [0.1.3] - 2026-12-09
+- 🧩 Vérification du manifeste de projet, évaluation bus-factor & verrouillage, ligne d'exemple dans le tableau.
+
+## [0.1.2] - 2026-12-09
+- 🔗 URL de catalogue directes, vérifications tests/CI & `postinstall`, tableau de comparaison.
+
+## [0.1.1] - 2026-12-09
+- 🎯 `When to Use This Skill`, qualificatifs de recherche, `When Nothing Fits`.
 
 ## [0.1.0] - 2026-12-09
-- 🎉 Initial release of `find-github-oss`.
+- 🎉 Première version de `find-github-oss`.
