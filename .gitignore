@@ -7,17 +7,8 @@ mimo.exe
 # Artifacts
 *.zip
 
-# Working reports (internal, not for release)
-SKILLS_REPORT.md
-REVIEW_REPORT.md
-PROJECT_OVERVIEW.md
-SKILL_IMPROVEMENTS.md
-SKILL_IMPROVEMENTS_REVIEW.md
-FINAL_REVIEW.md
-
-# Plans / benchmarks (dev working material, not for release)
-PLAN_*.md
-BENCHMARK_*.md
+# Working reports subfolder (all internal audit/plan/benchmark docs)
+workspace-reports/
 
 # skill-creator dev tooling (reinstalled via `npx skills add` when needed)
 .agents/
@@ -26,25 +17,6 @@ skills-lock.json
 
 # skill-creator eval workspaces (iteration outputs, not for release)
 find-github-oss-workspace/
-
-# Stray scratch files (from agent runs, not project files)
-c1.json
-c2.json
-c3.json
-c4.json
-cinit.py
-setup.py
-ci_pkg.yml
-ci_test.yml
-license.txt
-req_default.txt
-tox.ini
-pythonwf.json
-recent.json
-rel563.json
-rel57.json
-wf.json
-wf2.json
 
 # Standard
 node_modules/
